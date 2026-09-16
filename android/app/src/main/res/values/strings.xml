@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">视频下载器</string>
+    <string name="download_channel_name">下载进度</string>
+    <string name="download_channel_description">显示正在下载和合并的视频任务</string>
+    <string name="notification_cancel">取消下载</string>
+    <string name="notification_open">打开下载器</string>
+</resources>
