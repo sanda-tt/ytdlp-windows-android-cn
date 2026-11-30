@@ -6,7 +6,7 @@
 
 | 平台 | 当前版本 | 安装包 | 大小 |
 | --- | --- | --- | --- |
-| Windows x64 快捷版 | 1.1.1 | [下载单文件 EXE](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/v1.1.1/视频下载器-快捷版.exe) | 约 114 MiB |
+| Windows x64 快捷版 | 1.1.1 | [下载单文件 EXE](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/v1.1.1/VideoDownloader-Quick-1.1.1.exe) | 约 114 MiB |
 | Windows x64 完整版 | 1.1.1 | [下载便携 ZIP](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/v1.1.1/ytdlp-windows-cn-1.1.1.zip) | 约 114 MiB |
 | Android ARM64 | 0.2.1 | [下载 APK，近年手机优先选](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/android-v0.2.1/ytdlp-android-0.2.1-arm64-v8a.apk) | 79.3 MiB |
 | Android 32 位 ARM | 0.2.1 | [下载 APK，旧设备使用](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/android-v0.2.1/ytdlp-android-0.2.1-armeabi-v7a.apk) | 56.5 MiB |
