@@ -1,95 +1,91 @@
-# yt-dlp Windows / Android 中文下载器
+# 视频下载器 · Windows / Android
 
-一个同时支持 Windows 和 Android 的中文视频下载器。Windows 端提供便携式桌面界面；Android 端提供本机解析、下载队列、前台下载服务和 MediaStore 保存能力。两端代码相互独立，共用 yt-dlp 的下载能力与项目许可证说明。
+中文、本地运行的视频下载器。粘贴视频网址即可下载，支持常见分享短链、清晰度选择、下载队列和音视频合并，无需自建服务器。
 
-## 两端版本
+## 下载
 
-| 平台 | 适用场景 | 入口 |
-| --- | --- | --- |
-| Windows | 便携式桌面下载、清晰度选择、aria2 加速 | [Windows Releases](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases) |
-| Android | 手机本地下载、队列管理、前台服务、系统 Downloads 保存 | [Android v0.1.4 测试版](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/android-v0.1.4) |
+| 平台 | 当前版本 | 安装包 | 大小 |
+| --- | --- | --- | --- |
+| Windows x64 | 1.1.0 | [下载便携 ZIP](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/v1.1.0/ytdlp-windows-cn-1.1.0.zip) | 约 114 MiB |
+| Android ARM64 | 0.2.0 测试版 | [下载 APK，近年手机优先选](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/android-v0.2.0/ytdlp-android-0.2.0-arm64-v8a.apk) | 79.3 MiB |
+| Android 32 位 ARM | 0.2.0 测试版 | [下载 APK，旧设备使用](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/android-v0.2.0/ytdlp-android-0.2.0-armeabi-v7a.apk) | 56.5 MiB |
 
-## Windows 版本
+[Windows 更新说明](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/v1.1.0) · [Android 更新说明](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/android-v0.2.0) · [历史版本](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases)
 
-### 下载与使用
+Android 最低要求 Android 7.0，APK 沿用本机测试签名，未使用商店正式签名。覆盖安装要求新旧包签名一致。
 
-到 GitHub 的 [Releases](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases) 下载 Windows 压缩包，解压后双击 `启动下载器.exe`：选择清晰度，然后在打开的中文界面粘贴网页地址、点击“增加”、再开始下载。
+## 使用
 
-发布包不依赖系统安装的 Python、FFmpeg 或 aria2。所有配置保存在包内的 `data` 文件夹，视频默认保存到包内的 `Downloads` 文件夹；移动整个文件夹后，再从 `启动下载器.exe` 打开即可更新路径。
+**Windows：** 解压完整文件夹 → 运行 `启动下载器.exe` → 选择清晰度 → 粘贴链接 → 点击“增加”并开始下载。每行一个链接。视频保存在 `Downloads`，配置位于 `data`；保留 `tools`，移动后仍从启动器打开。
 
-### 功能
+**Android：** 安装对应架构 APK → 粘贴链接或完整分享文案 → 点击“下载视频”。也可从其他 App 的系统分享菜单选择本应用。当前界面自动选择可用视频画质，视频保存到系统 `Download/视频下载器/`；通知栏显示进度，支持取消与队列下载。
 
-- 中文 yt-dlg 图形界面与清晰度选择。
-- 普通 HTTP 媒体使用 aria2 多连接下载；HLS/DASH 保持 yt-dlp 原生分片下载。
-- aria2 出错时自动回退到 yt-dlp 原生下载器。
-- 成功任务中的非致命 yt-dlp 提示不会再被 yt-dlg 误标为 Warning；最终失败仍显示 Error。
-- 对原生 yt-dlp 不支持的普通网页，静态提取 video/source、播放器配置、同源脚本和 iframe 中的 m3u8、MPD 或直接媒体地址，再交回 yt-dlp 下载。
-- FFmpeg 自动合并分离的音视频流。
+## 网站与链接
 
-## Android 版本
+| 类别 | 已接入的平台 |
+| --- | --- |
+| 国内视频 | 抖音、B站、小红书、快手、西瓜视频、微博、AcFun |
+| 长视频与资讯 | 腾讯视频、优酷、爱奇艺、芒果TV、搜狐视频、央视网 |
+| 海外视频与社交 | YouTube、TikTok、Instagram、Facebook、X / Twitter、Reddit、Vimeo、Dailymotion |
+| 直播与回放 | B站直播、斗鱼、虎牙、Twitch、YouTube 直播，具体场次取决于公开源 |
+| 通用地址 | HTTP/HTTPS 媒体直链、HLS（m3u8）、MPEG-DASH（MPD）、部分静态网页播放器 |
 
-Android 工程全部位于 [`android/`](android)，与 Windows 启动器和 Windows 发布目录相互独立。Android 版优先在设备本机运行 yt-dlp、QuickJS、FFmpeg、aria2 和网页流兜底插件，不依赖远程下载服务器。
+新增短链和移动页适配覆盖 `b23.tv`、`bili2233.cn`、`xhslink.com` / `xhslink.cn`、`v.kuaishou.com`、`t.cn`、`v.ixigua.com` 以及腾讯移动页；保留 B站分P和小红书分享参数。
 
-### 下载 Android APK
+完整内核目录包含 **1,755 个解析条目**，其中 **136 个被上游标记为失效**。同站点的单视频、频道、合集等会分成多条，不能把这个数字当作独立网站数，也不代表全部在线实测可用。
 
-前往 [Android v0.1.4 测试版 Release](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/android-v0.1.4) 下载 APK：
+查看：[完整网站/解析器清单](支持网站完整清单.txt) · [网址形式与限制](支持平台.md) · [yt-dlp 原生目录](https://github.com/yt-dlp/yt-dlp/blob/2026.11.23/supportedsites.md)
 
-- `app-arm64-v8a-debug.apk`：绝大多数近年的 Android 手机，优先选择此版本。
-- `app-armeabi-v7a-debug.apk`：仅支持 32 位 ARM 的旧设备。
-- `app-x86_64-debug.apk`：x86_64 Android 模拟器。
-- `app-universal-debug.apk`：通用包，体积较大，适合不确定设备 ABI 时使用。
+## 视频格式
 
-该 Release 是 Android 调试签名测试版，不是正式商店发行包。安装时可能需要在系统设置中允许当前来源安装应用。
+| 范围 | 格式或行为 |
+| --- | --- |
+| Windows 内核识别的视频容器 | MP4、M4V、MKV、WebM、MOV、AVI、FLV、WMV、MPG、OGV、3GP、3G2、F4V、MK3D、DivX |
+| Android 当前可识别并保存的视频容器 | MP4、M4V、MKV、WebM、3GP |
+| 流媒体输入 | HLS / m3u8、MPEG-DASH / MPD；清单和分片在下载后组装为媒体文件 |
+| 默认视频输出 | 优先 MP4；分离音视频自动合并，实际容器和编码仍取决于源格式及合并兼容性 |
+| 清晰度 | Windows 提供最高、2160p、1440p、1080p、720p、480p、360p 偏好；Android 当前界面自动选择可用画质 |
 
-### Android 使用方法
+文件容器不等于编码：同为 MP4，内部可使用不同音视频编码。本软件不会将低清视频升频为高清，也不是任意格式转换器。MOV、FLV 等不能因 Windows 内核支持就视为 Android 当前保存流程同样支持。
 
-1. 安装与设备 ABI 对应的 APK，打开“视频下载器”。
-2. 粘贴 `http` 或 `https` 视频链接，点击“下载视频”。
-3. 视频会按最佳画质加入下载队列；同一时间只传输一个媒体任务，并在传输期间预解析队首下一项。
-4. 完成文件会通过 Android MediaStore 保存到系统 `Download/视频下载器/`，可用系统文件管理器访问。
+## 本次更新
 
-下载过程使用前台服务显示状态、进度、速度和剩余时间，支持取消；重新打开应用后会继续消费尚未开始的队列。最近下载记录支持左滑删除记录和本地文件、右滑仅删除记录。应用日志保存在私有目录，并会隐藏链接查询参数中的敏感字段。
+- 两端升级到 yt-dlp **2026.11.23**，补充分享短链、移动页和快手公开分享页解析。
+- Windows 改用 QuickJS-NG，FFmpeg / FFprobe 共用 DLL，保留 aria2 加速和原生下载回退。
+- Android 开启 R8 与资源裁剪，默认按 ARM64 / 32 位 ARM 分包；不再默认生成大体积通用 APK。
+- 两端共用 `plugins/`，删除 Android 的重复插件副本和重复依赖声明。
 
-### Android 构建与测试
+相较前一份本地包，Windows ZIP 从 147.6 MiB 降至约 114 MiB；Android ARM64 从 98.2 降至 79.3 MiB，32 位 ARM 从 75.3 降至 56.5 MiB。
 
-使用 Android Studio 打开 `android` 目录即可。项目使用 JDK 17、Android SDK Platform 36 和 Gradle Wrapper；本机 SDK 路径保存在未提交的 `android/local.properties`。
+已通过两端构建、13 项解析器检查、4 项 Android 单元测试、APK 签名检查、Windows HLS/DASH 下载与合并检查，以及 YouTube 在线解析。**Android 尚未真机验证，快手仅完成页面数据样本验证，其余平台未逐站在线验收。**
 
-首次构建 ARM64 运行环境前，在仓库根目录执行：
+## 从源码构建
+
+### Windows
+
+需要 Windows .NET Framework C# 编译器与 PowerShell 7。将 `yt-dlg.exe` 和 `tools/aria2/aria2c.exe` 放入 `third_party`，然后执行：
+
+```powershell
+python scripts/prepare-windows-runtime.py
+./scripts/build-portable.ps1 -Zip
+```
+
+脚本校验固定版本运行依赖，输出到 `dist/ytdlp-windows-cn-1.1.0`，拒绝覆盖非空目录。依赖来源见 `scripts/windows-dependencies.json`。
+
+### Android
+
+需要 JDK 17、Android SDK 36，并配置 `android/local.properties`：
 
 ```powershell
 python scripts/prepare-android-curl-runtime.py
-```
-
-命令行构建 Debug APK：
-
-```powershell
 cd android
-.\gradlew :app:assembleDebug
+./gradlew.bat :app:assembleRelease
 ```
 
-运行单元测试和已连接设备的测试：
+APK 位于 `android/app/build/outputs/apk/release/`。默认生成两个 ARM 包；额外需要模拟器和通用包时添加 `-PtargetAbis=arm64-v8a,armeabi-v7a,x86_64 -PuniversalApk=true`。本地 Release 启用裁剪并使用测试签名。
 
-```powershell
-$env:ANDROID_SERIAL = '设备序列号'
-.\gradlew :app:testDebugUnitTest :app:connectedDebugAndroidTest
-```
+## 使用边界与许可证
 
-APK 输出目录为 `android/app/build/outputs/apk/debug/`。本地 Android 构建产生的 `local.properties`、Gradle 缓存、构建目录和 APK 不会提交到源码仓库。
+仅下载有权保存的内容。登录、验证码、地区、站点改版、私有内容和 DRM 可能导致失败；图文图集不在当前支持范围内。网页兜底不执行任意网页 JavaScript。
 
-### Android 功能与兼容性
-
-- APK 内置并完整性校验 yt-dlp `2026.08.19`；首次初始化会覆盖 Android 库自带的旧引擎，之后解析和下载可在本机执行。
-- 普通 HTTP/HTTPS 文件通过内置 aria2c 使用 8 路连接分段下载；HLS/m3u8 与 DASH/MPD 使用 yt-dlp 原生下载器。aria2c 失败时会自动回退到原生直链下载器。
-- Android `0.1.4` 起，队列使用一个下载槽和一个预解析槽；预解析结果只保存在应用私有临时目录，最长复用 5 分钟，不会并行传输多个视频。
-- 分离音视频和音频提取会调用随 APK 提供的 FFmpeg。部分采用 16 KB 内存页的模拟器可能无法执行当前 FFmpeg 二进制，应用会提示失败原因。
-- DRM、需要登录或验证码、私有内容、复杂动态接口及受站点访问限制的页面可能无法下载；应用不会绕过这些限制。
-
-## 限制与使用责任
-
-仅下载你有权保存的内容。受 DRM、登录、验证码、复杂动态接口或访问限制保护的站点可能无法解析或下载；网页兜底解析不执行网页 JavaScript，也不会绕过这些限制。
-
-## 从源码构建 Windows 版本
-
-源码仓库不提交第三方二进制文件。将已获取的第三方运行文件放到 `third_party`，布局与 Windows 发布包一致（包括 `yt-dlg.exe` 和 `tools`），然后运行 `scripts/build-portable.ps1`。脚本使用 Windows .NET Framework C# 编译器生成两个启动器，并输出干净的便携文件夹。
-
-第三方组件与许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+自有源码采用 [MIT License](LICENSE)；第三方组件保留各自许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

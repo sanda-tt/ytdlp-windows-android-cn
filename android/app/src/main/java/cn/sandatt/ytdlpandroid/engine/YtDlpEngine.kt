@@ -301,9 +301,7 @@ class YtDlpEngine(
         addOption("--no-config-locations")
         addOption("--no-playlist")
         addOption("--socket-timeout", "30")
-        pluginInstaller.ensureInstalled()?.let { pluginDir ->
-            addOption("--plugin-dirs", pluginDir.absolutePath)
-        }
+        addOption("--plugin-dirs", pluginInstaller.ensureInstalled().absolutePath)
     }
 
     private fun newestMediaFile(directory: File): File? = directory.walkTopDown()
@@ -360,6 +358,11 @@ class YtDlpEngine(
     private fun toUserMessage(error: Throwable, action: String): String {
         val detail = generateSequence(error) { it.cause }.mapNotNull { it.message }.joinToString(" ").lowercase()
         return when {
+            "快手" in detail -> "快手未返回公开视频。请重新复制视频分享链接，确认可公开播放后再试。"
+            "分享链接未跳转" in detail -> "分享短链没有跳转到视频，请粘贴完整的视频网页地址。"
+            "抖音图文分享" in detail -> "这是抖音图文分享，暂不支持下载图集。请分享视频链接。"
+            "抖音分享" in detail || "fresh cookies" in detail ->
+                "抖音未返回可下载的视频。请确认视频可公开播放，重新复制分享链接后重试；也可切换网络或稍后再试。"
             "program alignment (4096)" in detail ->
                 "此设备启用了 16 KB 内存页，当前内嵌 FFmpeg 无法进行合并或转码。可先选择非分离格式，或在兼容更新后重试。"
             "drm" in detail -> "该内容受 DRM 保护，无法下载。"

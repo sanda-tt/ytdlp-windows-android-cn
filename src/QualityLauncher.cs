@@ -20,7 +20,7 @@ static class QualityLauncher {
         string tools = Path.Combine(Root, "tools").Replace('\\', '/');
         int concurrency = DownloadConcurrency();
         string aria2 = tools + "/aria2/aria2c.exe";
-        return "--ffmpeg-location \"" + tools + "\" --js-runtimes \"deno:" + tools + "/deno.exe\" --windows-filenames --merge-output-format mp4"
+        return "--ffmpeg-location \"" + tools + "\" --plugin-dirs \"" + tools + "/yt-dlp-plugins\" --no-js-runtimes --js-runtimes \"quickjs:" + tools + "/qjs.exe\" --windows-filenames --merge-output-format mp4"
             + " --concurrent-fragments " + concurrency
             + " --downloader \"" + aria2 + "\" --downloader \"dash,m3u8:native\""
             + " --downloader-args \"aria2c:-x " + concurrency + " -s " + concurrency + " -k 1M --file-allocation=none --summary-interval=1 --console-log-level=warn\""
@@ -61,7 +61,7 @@ static class QualityLauncher {
     [STAThread]
     static int Main(string[] args) {
         if (args.Length == 2 && args[0] == "--apply") {
-            try { Apply(Array.IndexOf(Resolutions, args[1]), false); return 0; }
+            try { int index = Array.IndexOf(Resolutions, args[1]); if (index < 0) return 1; Apply(index, false); return 0; }
             catch { return 1; }
         }
         Application.EnableVisualStyles();

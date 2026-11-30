@@ -56,4 +56,16 @@ class FormatPlannerTest {
         assertEquals(null, UrlInput.extract("file:///sdcard/video.mp4"))
         assertNotNull(UrlInput.extract("https://example.com/media.mp4"))
     }
+
+    @Test
+    fun extractsDouyinLinkFromCompleteShareText() {
+        assertEquals(
+            "https://v.douyin.com/abc123/",
+            UrlInput.extract("7.26 复制打开抖音，看看【作者的作品】\nhttps://v.douyin.com/abc123/。复制此链接打开抖音"),
+        )
+        assertEquals(
+            "https://www.douyin.com/user/abc?foo=1&modal_id=7704466212453371235",
+            UrlInput.extract("【https://www.douyin.com/user/abc?foo=1&modal_id=7704466212453371235】"),
+        )
+    }
 }

@@ -3,7 +3,7 @@ package cn.sandatt.ytdlpandroid.engine
 import java.net.URI
 
 object UrlInput {
-    private val urlRegex = Regex("https?://[^\\s<>\\\"']+", RegexOption.IGNORE_CASE)
+    private val urlRegex = Regex("https?://[^\\s<>\\\"'，。；：！？、（）【】《》“”‘’]+", RegexOption.IGNORE_CASE)
 
     /** Extracts the first safe web link from pasted text. */
     fun extract(raw: String?): String? {

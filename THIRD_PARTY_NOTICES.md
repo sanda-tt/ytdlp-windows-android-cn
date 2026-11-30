@@ -8,7 +8,7 @@
 | yt-dlg | 中文图形界面 | Unlicense — https://github.com/oleksis/youtube-dl-gui |
 | FFmpeg | 合并、转码与探测 | GPL-3.0-or-later — https://ffmpeg.org/legal.html |
 | aria2 | HTTP 多连接下载 | GPL-2.0-or-later — https://github.com/aria2/aria2 |
-| Deno | JavaScript 运行时 | MIT — https://github.com/denoland/deno |
+| QuickJS-NG 0.18.0 | Windows JavaScript 运行时 | MIT — https://github.com/quickjs-ng/quickjs |
 
 `plugins/webstream` 是本仓库的一部分，随本项目以 MIT License 发布。
 
@@ -23,3 +23,7 @@
 - 原运行包与各 Python 包内的许可文本继续随包保留；其他原生依赖保持各自许可证。
 
 FFmpeg 和 aria2 的完整许可证文本及对应源码获取方式请以各自上游项目为准。发布包未修改这些第三方二进制文件。
+
+## Windows 1.1.0 精简运行包
+
+Windows 改用 QuickJS-NG；FFmpeg / FFprobe 使用共享 DLL，保留合并、格式转换及媒体探测能力，不打包 ffplay。依赖版本、下载地址和上游校验值固定在 `scripts/windows-dependencies.json`，由 `scripts/prepare-windows-runtime.py` 准备。FFmpeg 构建来源为 [FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-11-29-12-41)，对应构建脚本和依赖源码见该项目；发行包 `licenses/` 保留许可证文本。

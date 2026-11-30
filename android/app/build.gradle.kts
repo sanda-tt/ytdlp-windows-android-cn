@@ -15,8 +15,8 @@ android {
         applicationId = "cn.sandatt.ytdlpandroid"
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "0.1.4"
+        versionCode = 8
+        versionName = "0.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }
@@ -25,6 +25,10 @@ android {
         buildConfig = true
         compose = true
     }
+
+    // Windows and Android package the same plugin sources; no hand-copied assets.
+    sourceSets.getByName("main").assets.srcDir("../../plugins")
+    sourceSets.getByName("main").assets.exclude("**/__pycache__/**", "**/*.pyc", "**/*.pyo")
 
     packaging {
         jniLibs {
@@ -48,14 +52,18 @@ android {
         abi {
             isEnable = true
             reset()
-            include("arm64-v8a", "armeabi-v7a", "x86_64")
-            isUniversalApk = true
+            include(*providers.gradleProperty("targetAbis")
+                .orElse("arm64-v8a,armeabi-v7a").get().split(",").toTypedArray())
+            isUniversalApk = providers.gradleProperty("universalApk").orNull == "true"
         }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            // Local beta distribution: retain the existing test-signing identity.
+            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -106,8 +114,6 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")

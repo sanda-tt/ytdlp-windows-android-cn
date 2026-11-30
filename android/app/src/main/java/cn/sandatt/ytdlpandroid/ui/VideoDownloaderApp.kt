@@ -110,7 +110,7 @@ private fun VideoDownloaderScreen(
             Text("视频下载器", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(4.dp))
             Text(
-                "粘贴链接后直接下载，默认最佳画质并自动加入队列",
+                "支持抖音、B站、小红书、快手等分享链接，自动选择画质",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -121,7 +121,7 @@ private fun VideoDownloaderScreen(
                 onValueChange = onLinkChange,
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text("视频或网页链接") },
-                placeholder = { Text("https://…") },
+                placeholder = { Text("粘贴视频链接或完整分享文案") },
                 leadingIcon = { Icon(Icons.Outlined.Link, contentDescription = null) },
                 trailingIcon = {
                     IconButton(onClick = { clipboardText(context, clipboard)?.let(onLinkChange) }) {

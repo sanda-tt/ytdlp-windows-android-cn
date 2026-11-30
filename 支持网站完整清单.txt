@@ -1,0 +1,1768 @@
+﻿网站与解析器完整目录
+Windows 1.1.0 / Android 0.2.0 / yt-dlp 2026.11.23
+导出日期：2026-11-30
+
+共 1755 个解析条目：1619 个未标记失效，136 个上游已标记失效。
+条目包含单视频、频道、合集、搜索、嵌入播放器与短链，同一个网站可能占多条。
+[内置] 只表示已接入解析器，不表示已完成在线验证；[上游失效] 不计入可用承诺。
+登录、地区、验证码、站点改版及 DRM 等限制仍可能导致失败。
+本项目新增 douyin:share、kuaishou:share、platform:share、share:text，并扩展 Generic 网页兜底。
+快手仅完成嵌入页面数据样本验证；Android 未完成真机验证。
+
+编号 | 状态 | 解析器 | 说明
+--------------------------------------------------------------------------------
+0001 | 内置 | 10play |
+0002 | 内置 | 10play:season |
+0003 | 内置 | 17live |
+0004 | 内置 | 17live:clip |
+0005 | 内置 | 17live:vod |
+0006 | 内置 | 1News | 1news.co.nz article videos
+0007 | 内置 | 1tv | Первый канал
+0008 | 内置 | 1tv:live | Первый канал (прямой эфир)
+0009 | 上游失效 | 20min |
+0010 | 内置 | 23video |
+0011 | 上游失效 | 247sports |
+0012 | 内置 | 24tv.ua |
+0013 | 内置 | 3qsdn | 3Q SDN
+0014 | 内置 | 3sat |
+0015 | 内置 | 4tube |
+0016 | 内置 | 56.com |
+0017 | 内置 | 7plus |
+0018 | 内置 | 9c9media |
+0019 | 内置 | 9gag | 9GAG
+0020 | 内置 | 9News |
+0021 | 内置 | 9now.com.au |
+0022 | 内置 | abc.net.au |
+0023 | 内置 | abc.net.au:iview |
+0024 | 内置 | abc.net.au:iview:showseries |
+0025 | 内置 | abcnews |
+0026 | 内置 | abcnews:video |
+0027 | 内置 | abcotvs | ABC Owned Television Stations
+0028 | 内置 | abcotvs:clips |
+0029 | 内置 | AbemaTV |
+0030 | 内置 | AbemaTVTitle |
+0031 | 内置 | AcademicEarth:Course |
+0032 | 内置 | acast |
+0033 | 内置 | acast:channel |
+0034 | 内置 | AcFunBangumi |
+0035 | 内置 | AcFunVideo |
+0036 | 内置 | ADN | Animation Digital Network
+0037 | 内置 | ADNSeason | Animation Digital Network
+0038 | 上游失效 | AdobeConnect |
+0039 | 内置 | adobetv |
+0040 | 内置 | AdultSwim |
+0041 | 内置 | aenetworks | A+E Networks: A&E, Lifetime, History.com, FYI Network and History Vault
+0042 | 内置 | aenetworks:collection |
+0043 | 内置 | aenetworks:show |
+0044 | 内置 | AeonCo |
+0045 | 内置 | agalega:videos |
+0046 | 内置 | AitubeKZVideo |
+0047 | 内置 | Alibaba |
+0048 | 内置 | AliExpressLive |
+0049 | 内置 | AlJazeera |
+0050 | 内置 | Allocine |
+0051 | 内置 | Allstar |
+0052 | 内置 | AllstarProfile |
+0053 | 内置 | AlphaPorno |
+0054 | 内置 | altcensored |
+0055 | 内置 | altcensored:channel |
+0056 | 内置 | Alura |
+0057 | 内置 | AluraCourse |
+0058 | 内置 | AmadeusTV |
+0059 | 内置 | Amara |
+0060 | 内置 | AmazonMiniTV |
+0061 | 内置 | amazonminitv:season | Amazon MiniTV Season, "minitv:season:" prefix
+0062 | 内置 | amazonminitv:series | Amazon MiniTV Series, "minitv:series:" prefix
+0063 | 内置 | AmazonReviews |
+0064 | 内置 | AmazonStore |
+0065 | 内置 | AMCNetworks |
+0066 | 内置 | AmericasTestKitchen |
+0067 | 内置 | AmericasTestKitchenSeason |
+0068 | 内置 | AmHistoryChannel |
+0069 | 内置 | anderetijden | npo.nl, ntr.nl, omroepwnl.nl, zapp.nl and npo3.nl
+0070 | 内置 | Angel |
+0071 | 内置 | AnimalPlanet |
+0072 | 内置 | ant1newsgr:article | ant1news.gr articles
+0073 | 内置 | ant1newsgr:embed | ant1news.gr embedded videos
+0074 | 内置 | antenna:watch | antenna.gr and ant1news.gr videos
+0075 | 内置 | Anvato |
+0076 | 上游失效 | aol.com |
+0077 | 内置 | APA |
+0078 | 内置 | Aparat |
+0079 | 内置 | apple:music:connect | Apple Music Connect
+0080 | 内置 | apple:podcasts | Apple Podcasts
+0081 | 内置 | archive.org | archive.org video and audio
+0082 | 内置 | ArcPublishing |
+0083 | 内置 | ARDAudiothek |
+0084 | 内置 | ARDAudiothekPlaylist |
+0085 | 内置 | ARDMediathek |
+0086 | 内置 | ARDMediathekCollection |
+0087 | 内置 | Art19 |
+0088 | 内置 | Art19Show |
+0089 | 内置 | arte.sky.it |
+0090 | 内置 | ArteTV |
+0091 | 内置 | ArteTVCategory |
+0092 | 内置 | ArteTVEmbed |
+0093 | 内置 | ArteTVPlaylist |
+0094 | 内置 | asobichannel | ASOBI CHANNEL
+0095 | 内置 | asobichannel:tag | ASOBI CHANNEL
+0096 | 内置 | AsobiStage | ASOBISTAGE (アソビステージ)
+0097 | 内置 | AtresPlayer |
+0098 | 内置 | AtScaleConfEvent |
+0099 | 内置 | AudiMedia |
+0100 | 内置 | AudioBoom |
+0101 | 内置 | Audiodraft:custom |
+0102 | 内置 | Audiodraft:generic |
+0103 | 内置 | audiomack |
+0104 | 内置 | audiomack:album |
+0105 | 内置 | Audius | Audius.co
+0106 | 内置 | audius:artist | Audius.co profile/artist pages
+0107 | 内置 | audius:playlist | Audius.co playlists
+0108 | 内置 | audius:track | Audius track ID or API link. Prepend with "audius:"
+0109 | 内置 | AZMedien | AZ Medien videos
+0110 | 内置 | BaiduVideo | 百度视频
+0111 | 内置 | BanBye |
+0112 | 内置 | BanByeChannel |
+0113 | 内置 | Bandcamp |
+0114 | 内置 | Bandcamp:album |
+0115 | 内置 | Bandcamp:user |
+0116 | 内置 | Bandcamp:weekly |
+0117 | 内置 | Bandlab |
+0118 | 内置 | BandlabPlaylist |
+0119 | 内置 | BannedVideo |
+0120 | 内置 | bbc | BBC
+0121 | 内置 | bbc.co.uk | BBC iPlayer
+0122 | 内置 | bbc.co.uk:article | BBC articles
+0123 | 内置 | bbc.co.uk:iplayer:episodes |
+0124 | 内置 | bbc.co.uk:iplayer:group |
+0125 | 内置 | bbc.co.uk:playlist |
+0126 | 内置 | BBVTV |
+0127 | 内置 | BBVTVLive |
+0128 | 内置 | BBVTVRecordings |
+0129 | 内置 | BeaconTv |
+0130 | 内置 | Beatport |
+0131 | 内置 | Beeg |
+0132 | 上游失效 | BehindKink |
+0133 | 内置 | BerufeTV |
+0134 | 内置 | Bet |
+0135 | 上游失效 | bfi:player |
+0136 | 内置 | bfmtv |
+0137 | 内置 | bfmtv:article |
+0138 | 内置 | bfmtv:live |
+0139 | 内置 | bibeltv:live | BibelTV live program
+0140 | 内置 | bibeltv:series | BibelTV series playlist
+0141 | 内置 | bibeltv:video | BibelTV single video
+0142 | 内置 | Bigo |
+0143 | 内置 | Bild | Bild.de
+0144 | 内置 | BiliBili |
+0145 | 内置 | Bilibili category extractor |
+0146 | 内置 | BilibiliAudio |
+0147 | 内置 | BilibiliAudioAlbum |
+0148 | 内置 | BiliBiliBangumi |
+0149 | 内置 | BiliBiliBangumiMedia |
+0150 | 内置 | BiliBiliBangumiSeason |
+0151 | 内置 | BilibiliCheese |
+0152 | 内置 | BilibiliCheeseSeason |
+0153 | 内置 | BilibiliCollectionList |
+0154 | 内置 | BiliBiliDynamic |
+0155 | 内置 | BilibiliFavoritesList |
+0156 | 内置 | BiliBiliPlayer |
+0157 | 内置 | BilibiliPlaylist |
+0158 | 内置 | BiliBiliSearch | Bilibili video search
+0159 | 内置 | BilibiliSeriesList |
+0160 | 内置 | BilibiliSpaceAudio |
+0161 | 内置 | BilibiliSpaceVideo |
+0162 | 内置 | BilibiliWatchlater |
+0163 | 内置 | BiliIntl |
+0164 | 内置 | biliIntl:series |
+0165 | 内置 | BiliLive |
+0166 | 内置 | BioBioChileTV |
+0167 | 内置 | Biography |
+0168 | 内置 | BitChute |
+0169 | 内置 | BitChuteChannel |
+0170 | 内置 | Bitmovin |
+0171 | 内置 | BlackboardCollaborate |
+0172 | 内置 | BlackboardCollaborateLaunch |
+0173 | 上游失效 | BleacherReport |
+0174 | 上游失效 | BleacherReportCMS |
+0175 | 内置 | blerp |
+0176 | 内置 | Blob |
+0177 | 内置 | blogger.com |
+0178 | 内置 | Bloomberg |
+0179 | 内置 | Bluesky |
+0180 | 内置 | BongaCams |
+0181 | 内置 | Boosty |
+0182 | 内置 | BostonGlobe |
+0183 | 内置 | Box |
+0184 | 内置 | BoxCastVideo |
+0185 | 内置 | Bpb | Bundeszentrale für politische Bildung
+0186 | 上游失效 | BR | Bayerischer Rundfunk
+0187 | 内置 | BrainPOP |
+0188 | 内置 | BrainPOPELL |
+0189 | 内置 | BrainPOPEsp | BrainPOP Español
+0190 | 内置 | BrainPOPFr | BrainPOP Français
+0191 | 内置 | BrainPOPIl | BrainPOP Hebrew
+0192 | 内置 | BrainPOPJr |
+0193 | 内置 | BravoTV |
+0194 | 内置 | BreitBart |
+0195 | 内置 | brightcove:legacy |
+0196 | 内置 | brightcove:new |
+0197 | 内置 | Brilliantpala:Classes | VoD on classes.brilliantpala.org
+0198 | 内置 | Brilliantpala:Elearn | VoD on elearn.brilliantpala.org
+0199 | 内置 | bt:article | Bergens Tidende Articles
+0200 | 内置 | bt:vestlendingen | Bergens Tidende - Vestlendingen
+0201 | 内置 | BTVPlus |
+0202 | 内置 | Bundesliga |
+0203 | 内置 | Bundestag |
+0204 | 内置 | BunnyCdn |
+0205 | 内置 | BusinessInsider |
+0206 | 内置 | BuzzFeed |
+0207 | 上游失效 | BYUtv |
+0208 | 内置 | Caltrans |
+0209 | 内置 | CAM4 |
+0210 | 内置 | CamFMEpisode |
+0211 | 内置 | CamFMShow |
+0212 | 内置 | CamModels |
+0213 | 内置 | Camsoda |
+0214 | 内置 | CamtasiaEmbed |
+0215 | 内置 | Canal1 |
+0216 | 内置 | CanalAlpha |
+0217 | 内置 | canalc2.tv |
+0218 | 内置 | Canalplus | mycanal.fr and piwiplus.fr
+0219 | 内置 | Canalsurmas |
+0220 | 内置 | CaracolTvPlay |
+0221 | 内置 | cbc.ca |
+0222 | 内置 | cbc.ca:listen |
+0223 | 内置 | cbc.ca:player |
+0224 | 内置 | cbc.ca:player:playlist |
+0225 | 上游失效 | CBS |
+0226 | 内置 | CBSLocal |
+0227 | 内置 | CBSLocalArticle |
+0228 | 内置 | CBSLocalLive |
+0229 | 内置 | cbsnews | CBS News
+0230 | 内置 | cbsnews:embed |
+0231 | 内置 | cbsnews:live | CBS News Livestream
+0232 | 内置 | cbsnews:livevideo | CBS News Live Videos
+0233 | 上游失效 | cbssports |
+0234 | 上游失效 | cbssports:embed |
+0235 | 内置 | CCMA | 3Cat, TV3 and Catalunya Ràdio
+0236 | 内置 | CCTV | 央视网
+0237 | 内置 | CDA |
+0238 | 内置 | CDAFolder |
+0239 | 内置 | Cellebrite |
+0240 | 内置 | CeskaTelevize |
+0241 | 内置 | CGTN |
+0242 | 内置 | CharlieRose |
+0243 | 内置 | Chaturbate |
+0244 | 内置 | Chilloutzone |
+0245 | 内置 | chzzk:live |
+0246 | 内置 | chzzk:video |
+0247 | 内置 | cielotv.it |
+0248 | 上游失效 | Cinemax |
+0249 | 内置 | CinetecaMilano |
+0250 | 内置 | Cineverse |
+0251 | 内置 | CineverseDetails |
+0252 | 内置 | CiscoLiveSearch |
+0253 | 内置 | CiscoLiveSession |
+0254 | 内置 | ciscowebex | Cisco Webex
+0255 | 内置 | CJSW |
+0256 | 内置 | Clipchamp |
+0257 | 上游失效 | ClipRs |
+0258 | 上游失效 | CloserToTruth |
+0259 | 内置 | CloudflareStream |
+0260 | 内置 | CloudyCDN |
+0261 | 上游失效 | Clubic |
+0262 | 内置 | Clyp |
+0263 | 内置 | CNBCVideo |
+0264 | 内置 | CNN |
+0265 | 内置 | CNNIndonesia |
+0266 | 内置 | ComedyCentral |
+0267 | 内置 | CommonMistakes |
+0268 | 上游失效 | ConanClassic |
+0269 | 内置 | CondeNast | Condé Nast media group: Allure, Architectural Digest, Ars Technica, Bon Appétit, Brides, Condé Nast, Condé Nast Traveler, Details, Epicurious, GQ, Glamour, Golf Digest, SELF, Teen Vogue, The New Yorker, Vanity Fair, Vogue, W Magazine, WIRED
+0270 | 内置 | CookingChannel |
+0271 | 内置 | Corus |
+0272 | 内置 | Coub |
+0273 | 内置 | CozyTV |
+0274 | 内置 | cp24 |
+0275 | 内置 | cpac |
+0276 | 内置 | cpac:playlist |
+0277 | 内置 | Cracked |
+0278 | 内置 | Craftsy |
+0279 | 内置 | croatian.film |
+0280 | 内置 | CrooksAndLiars |
+0281 | 内置 | CrowdBunker |
+0282 | 内置 | CrowdBunkerChannel |
+0283 | 内置 | Crtvg |
+0284 | 内置 | CSpan | C-SPAN
+0285 | 内置 | CSpanCongress |
+0286 | 内置 | CtsNews | 華視新聞
+0287 | 内置 | CTVNews |
+0288 | 内置 | cu.ntv.co.jp | 日テレ無料TADA!
+0289 | 内置 | CultureUnplugged |
+0290 | 内置 | curiositystream |
+0291 | 内置 | curiositystream:collections |
+0292 | 内置 | curiositystream:series |
+0293 | 内置 | Cybrary |
+0294 | 内置 | CybraryCourse |
+0295 | 内置 | DacastPlaylist |
+0296 | 内置 | DacastVOD |
+0297 | 内置 | DagelijkseKost | dagelijksekost.een.be
+0298 | 内置 | DailyMail |
+0299 | 内置 | dailymotion |
+0300 | 内置 | dailymotion:playlist |
+0301 | 内置 | dailymotion:search |
+0302 | 内置 | dailymotion:user |
+0303 | 内置 | DailyWire |
+0304 | 内置 | DailyWirePodcast |
+0305 | 内置 | damtomo:record |
+0306 | 内置 | damtomo:video |
+0307 | 内置 | dangalplay |
+0308 | 内置 | dangalplay:season |
+0309 | 内置 | daum.net |
+0310 | 内置 | daum.net:clip |
+0311 | 内置 | daum.net:playlist |
+0312 | 内置 | daum.net:user |
+0313 | 内置 | daystar:clip |
+0314 | 内置 | DBTV |
+0315 | 内置 | DctpTv |
+0316 | 内置 | democracynow |
+0317 | 内置 | DestinationAmerica |
+0318 | 内置 | DetikEmbed |
+0319 | 内置 | DeuxM |
+0320 | 内置 | DeuxMNews |
+0321 | 上游失效 | DHM | Filmarchiv - Deutsches Historisches Museum
+0322 | 内置 | DigitalConcertHall | DigitalConcertHall extractor
+0323 | 上游失效 | DigitallySpeaking |
+0324 | 内置 | Digiteka |
+0325 | 内置 | Digiview |
+0326 | 内置 | DiscogsReleasePlaylist |
+0327 | 内置 | DiscoveryLife |
+0328 | 内置 | DiscoveryNetworksDe |
+0329 | 内置 | DiscoveryPlus |
+0330 | 内置 | DiscoveryPlusIndia |
+0331 | 内置 | DiscoveryPlusIndiaShow |
+0332 | 内置 | DiscoveryPlusItaly |
+0333 | 内置 | DiscoveryPlusItalyShow |
+0334 | 内置 | Disney |
+0335 | 内置 | dlf |
+0336 | 内置 | dlf:corpus | DLF Multi-feed Archives
+0337 | 内置 | dlive:stream |
+0338 | 内置 | dlive:vod |
+0339 | 内置 | Douyin |
+0340 | 项目插件 | douyin:share |
+0341 | 内置 | DouyuShow |
+0342 | 内置 | DouyuTV | 斗鱼直播
+0343 | 内置 | DPlay |
+0344 | 内置 | DRBonanza |
+0345 | 内置 | DRM |
+0346 | 内置 | Dropbox |
+0347 | 内置 | Dropout |
+0348 | 内置 | DropoutSeason |
+0349 | 内置 | DrTalks |
+0350 | 内置 | DrTuber |
+0351 | 内置 | drtv |
+0352 | 内置 | drtv:live |
+0353 | 内置 | drtv:season |
+0354 | 内置 | drtv:series |
+0355 | 上游失效 | DTube |
+0356 | 内置 | Dumpert |
+0357 | 内置 | Duoplay |
+0358 | 内置 | dvtv | http://video.aktualne.cz/
+0359 | 上游失效 | dw |
+0360 | 上游失效 | dw:article |
+0361 | 内置 | dzen.ru | Дзен (dzen) formerly Яндекс.Дзен (Yandex Zen)
+0362 | 内置 | dzen.ru:channel |
+0363 | 内置 | EbaumsWorld |
+0364 | 内置 | Ebay |
+0365 | 内置 | egghead:course | egghead.io course
+0366 | 内置 | egghead:lesson | egghead.io lesson
+0367 | 内置 | eggs:artist |
+0368 | 内置 | eggs:single |
+0369 | 内置 | EinsUndEinsTV |
+0370 | 内置 | EinsUndEinsTVLive |
+0371 | 内置 | EinsUndEinsTVRecordings |
+0372 | 内置 | ElementorEmbed |
+0373 | 内置 | Elonet |
+0374 | 内置 | ElPais | El País
+0375 | 内置 | ElTreceTV | El Trece TV (Argentina)
+0376 | 内置 | Embedly |
+0377 | 内置 | EMPFlix |
+0378 | 内置 | Epicon |
+0379 | 内置 | EpiconSeries |
+0380 | 内置 | EpidemicSound |
+0381 | 内置 | eplus | e+ (イープラス)
+0382 | 内置 | Epoch |
+0383 | 内置 | Eporner |
+0384 | 内置 | Erocast |
+0385 | 内置 | EroProfile |
+0386 | 内置 | EroProfile:album |
+0387 | 内置 | ERRArhiiv |
+0388 | 内置 | ERRJupiter |
+0389 | 内置 | ertflix | ERTFLIX videos
+0390 | 内置 | ertflix:codename | ERTFLIX videos by codename
+0391 | 内置 | ertwebtv:embed | ert.gr webtv embedded videos
+0392 | 内置 | ESPN |
+0393 | 内置 | ESPNArticle |
+0394 | 内置 | ESPNCricInfo |
+0395 | 内置 | EttuTv |
+0396 | 上游失效 | Europa |
+0397 | 内置 | EuroParlWebstream |
+0398 | 内置 | EuropeanTour |
+0399 | 内置 | Eurosport |
+0400 | 内置 | EUScreen |
+0401 | 内置 | EWETV |
+0402 | 内置 | EWETVLive |
+0403 | 内置 | EWETVRecordings |
+0404 | 内置 | Expressen |
+0405 | 内置 | facebook |
+0406 | 内置 | facebook:ads |
+0407 | 内置 | facebook:reel |
+0408 | 内置 | FacebookPluginsVideo |
+0409 | 内置 | FacebookRedirectURL |
+0410 | 上游失效 | fancode:live |
+0411 | 上游失效 | fancode:vod |
+0412 | 内置 | Fathom |
+0413 | 内置 | Faulio |
+0414 | 内置 | FaulioLive |
+0415 | 内置 | faz.net |
+0416 | 内置 | fc2 |
+0417 | 内置 | fc2:embed |
+0418 | 内置 | fc2:live |
+0419 | 内置 | Fczenit |
+0420 | 内置 | Fifa |
+0421 | 内置 | FilmArchiv | FILMARCHIV ON
+0422 | 内置 | filmon |
+0423 | 内置 | filmon:channel |
+0424 | 内置 | Filmweb |
+0425 | 内置 | FiveThirtyEight |
+0426 | 内置 | FiveTV |
+0427 | 内置 | Flickr |
+0428 | 内置 | Floatplane |
+0429 | 内置 | FloatplaneChannel |
+0430 | 上游失效 | Folketinget | Folketinget (ft.dk; Danish parliament)
+0431 | 内置 | FoodNetwork |
+0432 | 内置 | FootyRoom |
+0433 | 内置 | Formula1 |
+0434 | 内置 | FOX |
+0435 | 内置 | FOX9 |
+0436 | 内置 | FOX9News |
+0437 | 内置 | foxnews | Fox News and Fox Business Video
+0438 | 内置 | foxnews:article |
+0439 | 内置 | FoxNewsVideo |
+0440 | 内置 | FoxSports |
+0441 | 内置 | fptplay | fptplay.vn
+0442 | 内置 | FrancaisFacile |
+0443 | 内置 | FranceCulture |
+0444 | 内置 | franceinfo | franceinfo.fr (formerly francetvinfo.fr)
+0445 | 内置 | francetv |
+0446 | 内置 | francetv:site |
+0447 | 内置 | Freesound |
+0448 | 内置 | freespeech.org |
+0449 | 内置 | freetv:series |
+0450 | 内置 | FreeTvMovies |
+0451 | 内置 | FrontendMasters |
+0452 | 内置 | FrontendMastersCourse |
+0453 | 内置 | FrontendMastersLesson |
+0454 | 内置 | Funk |
+0455 | 内置 | Funker530 |
+0456 | 内置 | Fux |
+0457 | 内置 | FuyinTV |
+0458 | 内置 | Gab |
+0459 | 内置 | Gaia |
+0460 | 内置 | GameDevTVDashboard |
+0461 | 内置 | GameJolt |
+0462 | 内置 | GameJoltCommunity |
+0463 | 内置 | GameJoltGame |
+0464 | 内置 | GameJoltGameSoundtrack |
+0465 | 内置 | GameJoltSearch |
+0466 | 内置 | GameJoltUser |
+0467 | 内置 | GameSpot |
+0468 | 内置 | GameStar |
+0469 | 内置 | Gaskrank |
+0470 | 上游失效 | Gazeta |
+0471 | 内置 | GBNews | GB News clips, features and live streams
+0472 | 上游失效 | GDCVault |
+0473 | 内置 | GediDigital |
+0474 | 内置 | gem.cbc.ca |
+0475 | 内置 | gem.cbc.ca:content |
+0476 | 内置 | gem.cbc.ca:live |
+0477 | 内置 | gem.cbc.ca:olympics |
+0478 | 内置 | gem.cbc.ca:playlist |
+0479 | 内置 | generic | Generic downloader that works on some sites
+0480 | 内置 | generic:quoted-html |
+0481 | 内置 | Genius |
+0482 | 内置 | GeniusLyrics |
+0483 | 内置 | Germanupa | germanupa.de
+0484 | 内置 | GetCourseRu |
+0485 | 内置 | GetCourseRuPlayer |
+0486 | 内置 | Gettr |
+0487 | 内置 | GettrStreaming |
+0488 | 内置 | GiantBomb |
+0489 | 内置 | GlattvisionTV |
+0490 | 内置 | GlattvisionTVLive |
+0491 | 内置 | GlattvisionTVRecordings |
+0492 | 内置 | Glide | Glide mobile video messages (glide.me)
+0493 | 内置 | GlobalPlayerAudio |
+0494 | 内置 | GlobalPlayerAudioEpisode |
+0495 | 内置 | GlobalPlayerLive |
+0496 | 内置 | GlobalPlayerLivePlaylist |
+0497 | 内置 | GlobalPlayerVideo |
+0498 | 内置 | Globo |
+0499 | 内置 | GloboArticle |
+0500 | 内置 | glomex | Glomex videos
+0501 | 内置 | glomex:embed | Glomex embedded videos
+0502 | 内置 | GMANetworkVideo |
+0503 | 内置 | Go |
+0504 | 内置 | GoDiscovery |
+0505 | 内置 | GodResource |
+0506 | 上游失效 | GodTube |
+0507 | 内置 | Golem |
+0508 | 内置 | goodgame:stream |
+0509 | 内置 | GoogleDrive |
+0510 | 内置 | GoogleDrive:Folder |
+0511 | 内置 | GoPro |
+0512 | 内置 | GoToStage |
+0513 | 内置 | Graspop |
+0514 | 内置 | Gronkh |
+0515 | 内置 | gronkh:feed |
+0516 | 内置 | gronkh:vods |
+0517 | 内置 | Groupon |
+0518 | 内置 | Harpodeon |
+0519 | 内置 | hbo |
+0520 | 内置 | HearThisAt |
+0521 | 内置 | Heise |
+0522 | 内置 | HellPorno |
+0523 | 内置 | hetklokhuis |
+0524 | 内置 | hgtv.com:show |
+0525 | 内置 | HGTVDe |
+0526 | 内置 | HGTVUsa |
+0527 | 内置 | HiDive |
+0528 | 内置 | HistoricFilms |
+0529 | 内置 | history:player |
+0530 | 内置 | history:topic | History.com Topic
+0531 | 内置 | HitRecord |
+0532 | 内置 | HollywoodReporter |
+0533 | 内置 | HollywoodReporterPlaylist |
+0534 | 内置 | Holodex |
+0535 | 上游失效 | HotNewHipHop |
+0536 | 内置 | hotstar | JioHotstar
+0537 | 内置 | hotstar:series |
+0538 | 内置 | HotStarPrefix |
+0539 | 内置 | href.li |
+0540 | 内置 | hrfernsehen |
+0541 | 内置 | HRTi |
+0542 | 内置 | HRTiPlaylist |
+0543 | 内置 | HSEProduct |
+0544 | 内置 | HSEShow |
+0545 | 内置 | html5 |
+0546 | 内置 | Huajiao | 花椒直播
+0547 | 内置 | HuffPost | Huffington Post
+0548 | 内置 | Hungama |
+0549 | 内置 | HungamaAlbumPlaylist |
+0550 | 内置 | HungamaSong |
+0551 | 内置 | huya:live | 虎牙直播
+0552 | 内置 | huya:video | 虎牙视频
+0553 | 内置 | Hypem |
+0554 | 内置 | Hytale |
+0555 | 内置 | Icareus |
+0556 | 内置 | IdagioAlbum |
+0557 | 内置 | IdagioPersonalPlaylist |
+0558 | 内置 | IdagioPlaylist |
+0559 | 内置 | IdagioRecording |
+0560 | 内置 | IdagioTrack |
+0561 | 内置 | iflix:episode |
+0562 | 内置 | IflixSeries |
+0563 | 内置 | ign.com |
+0564 | 内置 | IGNArticle |
+0565 | 内置 | IGNVideo |
+0566 | 内置 | iheartradio |
+0567 | 内置 | iheartradio:podcast |
+0568 | 内置 | IlPost |
+0569 | 内置 | Iltalehti |
+0570 | 内置 | imdb | Internet Movie Database trailers
+0571 | 内置 | imdb:list | Internet Movie Database lists
+0572 | 内置 | Imgur |
+0573 | 内置 | imgur:album |
+0574 | 内置 | imgur:gallery |
+0575 | 内置 | Ina |
+0576 | 内置 | Inc |
+0577 | 内置 | IndavideoEmbed |
+0578 | 内置 | InfoQ |
+0579 | 内置 | Instagram |
+0580 | 内置 | instagram:story |
+0581 | 内置 | instagram:tag | Instagram hashtag search URLs
+0582 | 上游失效 | instagram:user | Instagram user profile
+0583 | 内置 | InstagramIOS | IOS instagram:// URL
+0584 | 内置 | Internazionale |
+0585 | 内置 | InvestigationDiscovery |
+0586 | 内置 | IPrima |
+0587 | 内置 | IPrimaCNN |
+0588 | 内置 | iq.com | International version of iQiyi
+0589 | 内置 | iq.com:album |
+0590 | 内置 | iqiyi | 爱奇艺
+0591 | 内置 | IslamChannel |
+0592 | 内置 | IslamChannelSeries |
+0593 | 内置 | IsraelNationalNews |
+0594 | 内置 | ITProTV |
+0595 | 内置 | ITProTVCourse |
+0596 | 内置 | ITV |
+0597 | 内置 | ITVBTCC |
+0598 | 内置 | ivi | ivi.ru
+0599 | 内置 | ivi:compilation | ivi.ru compilations
+0600 | 内置 | ivideon | Ivideon TV
+0601 | 内置 | Ivoox |
+0602 | 内置 | iwara |
+0603 | 内置 | iwara:playlist |
+0604 | 内置 | iwara:user |
+0605 | 内置 | Ixigua |
+0606 | 内置 | Jamendo |
+0607 | 内置 | JamendoAlbum |
+0608 | 上游失效 | JeuxVideo |
+0609 | 内置 | jiosaavn:album |
+0610 | 内置 | jiosaavn:artist |
+0611 | 内置 | jiosaavn:playlist |
+0612 | 内置 | jiosaavn:show |
+0613 | 内置 | jiosaavn:show:playlist |
+0614 | 内置 | jiosaavn:song |
+0615 | 内置 | Joj |
+0616 | 内置 | Jove |
+0617 | 内置 | JStream |
+0618 | 内置 | JTBC | jtbc.co.kr
+0619 | 内置 | JTBC:program |
+0620 | 内置 | JWPlatform |
+0621 | 内置 | Kakao |
+0622 | 内置 | Kaltura |
+0623 | 上游失效 | KankaNews |
+0624 | 上游失效 | Karaoketv |
+0625 | 上游失效 | Katsomo |
+0626 | 上游失效 | KelbyOne |
+0627 | 内置 | Kenh14Playlist |
+0628 | 内置 | Kenh14Video |
+0629 | 内置 | khanacademy |
+0630 | 内置 | khanacademy:unit |
+0631 | 内置 | kick:clip |
+0632 | 内置 | kick:clips |
+0633 | 内置 | kick:live |
+0634 | 内置 | kick:videos |
+0635 | 内置 | kick:vod |
+0636 | 内置 | Kicker |
+0637 | 内置 | KickStarter |
+0638 | 内置 | Kika | KiKA.de
+0639 | 内置 | KikaPlaylist |
+0640 | 内置 | KinoPoisk |
+0641 | 内置 | Kommunetv |
+0642 | 内置 | KompasVideo |
+0643 | 上游失效 | KrasView | Красвью
+0644 | 内置 | KTH |
+0645 | 内置 | Ku6 |
+0646 | 项目插件 | kuaishou:share |
+0647 | 内置 | KukuluLive |
+0648 | 上游失效 | kuwo:album | 酷我音乐 - 专辑
+0649 | 上游失效 | kuwo:category | 酷我音乐 - 分类
+0650 | 上游失效 | kuwo:chart | 酷我音乐 - 排行榜
+0651 | 上游失效 | kuwo:mv | 酷我音乐 - MV
+0652 | 上游失效 | kuwo:singer | 酷我音乐 - 歌手
+0653 | 上游失效 | kuwo:song | 酷我音乐
+0654 | 内置 | la7play.it |
+0655 | 内置 | laracasts |
+0656 | 内置 | laracasts:series |
+0657 | 内置 | LastFM |
+0658 | 内置 | LastFMPlaylist |
+0659 | 内置 | LastFMUser |
+0660 | 内置 | LaXarxaMes |
+0661 | 内置 | lbry | odysee.com
+0662 | 内置 | lbry:channel | odysee.com channels
+0663 | 内置 | lbry:playlist | odysee.com playlists
+0664 | 内置 | LCI |
+0665 | 上游失效 | Lcp |
+0666 | 上游失效 | LcpPlay |
+0667 | 内置 | Le | 乐视网
+0668 | 内置 | LearningOnScreen |
+0669 | 上游失效 | Lecture2Go |
+0670 | 内置 | Lecturio |
+0671 | 内置 | LecturioCourse |
+0672 | 内置 | LecturioDeCourse |
+0673 | 内置 | LeFigaroVideoEmbed |
+0674 | 内置 | LeFigaroVideoSection |
+0675 | 内置 | LEGO |
+0676 | 内置 | Lemonde |
+0677 | 上游失效 | Lenta |
+0678 | 内置 | LePlaylist |
+0679 | 内置 | Liability |
+0680 | 内置 | Libsyn |
+0681 | 内置 | life | Life.ru
+0682 | 内置 | life:embed |
+0683 | 内置 | likee |
+0684 | 内置 | likee:user |
+0685 | 内置 | LinkedIn |
+0686 | 内置 | linkedin:events |
+0687 | 内置 | linkedin:learning |
+0688 | 内置 | linkedin:learning:course |
+0689 | 内置 | Liputan6 |
+0690 | 内置 | ListenNotes |
+0691 | 内置 | LiTV |
+0692 | 上游失效 | LiveJournal |
+0693 | 内置 | Livestreamfails |
+0694 | 内置 | Lnk |
+0695 | 内置 | loc | Library of Congress
+0696 | 内置 | Locipo |
+0697 | 内置 | LocipoPlaylist |
+0698 | 内置 | Loco |
+0699 | 内置 | loom |
+0700 | 上游失效 | loom:folder |
+0701 | 内置 | LoveHomePorn |
+0702 | 内置 | LRTRadio |
+0703 | 内置 | LRTStream |
+0704 | 内置 | LRTVOD |
+0705 | 内置 | LSMLREmbed |
+0706 | 内置 | LSMLTVEmbed |
+0707 | 内置 | LSMReplay |
+0708 | 内置 | Lumni |
+0709 | 内置 | maariv.co.il |
+0710 | 内置 | MagellanTV |
+0711 | 内置 | MagentaMusik |
+0712 | 内置 | mailru | Видео@Mail.Ru
+0713 | 内置 | mailru:music | Музыка@Mail.Ru
+0714 | 内置 | mailru:music:search | Музыка@Mail.Ru
+0715 | 内置 | MainStreaming | MainStreaming Player
+0716 | 内置 | mangomolo:live |
+0717 | 内置 | mangomolo:video |
+0718 | 内置 | MangoTV | 芒果TV
+0719 | 内置 | ManyVids |
+0720 | 内置 | MaoriTV |
+0721 | 上游失效 | Markiza |
+0722 | 上游失效 | MarkizaPage |
+0723 | 内置 | massengeschmack.tv |
+0724 | 内置 | Masters |
+0725 | 内置 | MatchiTV |
+0726 | 内置 | MatchTV |
+0727 | 内置 | mave |
+0728 | 内置 | mave:channel |
+0729 | 内置 | MBN | mbn.co.kr (매일방송)
+0730 | 内置 | MDR | MDR.DE
+0731 | 内置 | MedalTV |
+0732 | 内置 | media.ccc.de |
+0733 | 内置 | media.ccc.de:lists |
+0734 | 内置 | Mediaite |
+0735 | 内置 | MediaKlikk |
+0736 | 内置 | Medialaan |
+0737 | 内置 | Mediaset |
+0738 | 内置 | MediasetShow |
+0739 | 内置 | Mediasite |
+0740 | 内置 | MediasiteCatalog |
+0741 | 内置 | MediasiteNamedCatalog |
+0742 | 内置 | MediaStream |
+0743 | 内置 | MediaWorksNZVOD |
+0744 | 内置 | Medici |
+0745 | 内置 | megaphone.fm | megaphone.fm embedded players
+0746 | 内置 | megatvcom | megatv.com videos
+0747 | 内置 | megatvcom:embed | megatv.com embedded videos
+0748 | 内置 | Meipai | 美拍
+0749 | 内置 | mellowfan | mellow-fan
+0750 | 内置 | mellowfan:capture |
+0751 | 内置 | mellowfan:channel |
+0752 | 内置 | mellowfan:channel:search |
+0753 | 内置 | mellowfan:movie |
+0754 | 内置 | mellowfan:playlist |
+0755 | 内置 | MelonVOD |
+0756 | 内置 | Metacritic |
+0757 | 内置 | mewatch |
+0758 | 内置 | MicrosoftBuild |
+0759 | 内置 | MicrosoftEmbed |
+0760 | 内置 | MicrosoftLearnEpisode |
+0761 | 内置 | MicrosoftLearnPlaylist |
+0762 | 内置 | MicrosoftLearnSession |
+0763 | 内置 | MicrosoftMedius |
+0764 | 内置 | minds |
+0765 | 内置 | minds:channel |
+0766 | 内置 | minds:group |
+0767 | 内置 | mir24.tv |
+0768 | 内置 | mirrativ |
+0769 | 内置 | mirrativ:user |
+0770 | 内置 | MirrorCoUK |
+0771 | 内置 | mixch |
+0772 | 内置 | mixch:archive |
+0773 | 内置 | mixch:movie |
+0774 | 内置 | mixcloud |
+0775 | 内置 | mixcloud:playlist |
+0776 | 内置 | mixcloud:user |
+0777 | 内置 | Mixlr |
+0778 | 内置 | MixlrRecoring |
+0779 | 内置 | MLB |
+0780 | 内置 | MLBArticle |
+0781 | 内置 | MLBTV |
+0782 | 内置 | MLBVideo |
+0783 | 内置 | MLSSoccer |
+0784 | 内置 | MNetTV |
+0785 | 内置 | MNetTVLive |
+0786 | 内置 | MNetTVRecordings |
+0787 | 内置 | MochaVideo |
+0788 | 内置 | Mojevideo | mojevideo.sk
+0789 | 内置 | Monstercat |
+0790 | 内置 | monstersiren | 塞壬唱片
+0791 | 上游失效 | Motorsport | motorsport.com
+0792 | 内置 | MovieFap |
+0793 | 内置 | moviepilot | Moviepilot trailer
+0794 | 内置 | MovingImage |
+0795 | 内置 | MSN |
+0796 | 内置 | mtg | MTG services
+0797 | 内置 | mtv |
+0798 | 上游失效 | MTVUutisetArticle |
+0799 | 上游失效 | MuenchenTV | münchen.tv
+0800 | 内置 | MujRozhlas |
+0801 | 内置 | Murrtube |
+0802 | 上游失效 | MurrtubeUser | Murrtube user profile
+0803 | 内置 | MuseAI |
+0804 | 内置 | MuseScore |
+0805 | 内置 | Mux |
+0806 | 内置 | Mx3 |
+0807 | 内置 | Mx3Neo |
+0808 | 内置 | Mx3Volksmusik |
+0809 | 内置 | mxplayer | Amazon MX Player
+0810 | 内置 | mxplayer:redirect |
+0811 | 内置 | mxplayer:season |
+0812 | 内置 | mxplayer:show |
+0813 | 内置 | MySpace |
+0814 | 内置 | MySpace:album |
+0815 | 内置 | MySpass |
+0816 | 内置 | MyVideoGe |
+0817 | 内置 | MyVidster |
+0818 | 内置 | Mzaalo |
+0819 | 内置 | n-tv.de |
+0820 | 内置 | N1Info:article |
+0821 | 内置 | N1InfoAsset |
+0822 | 内置 | NascarClassics |
+0823 | 内置 | Nate |
+0824 | 内置 | NateProgram |
+0825 | 内置 | NationalGeographicTV |
+0826 | 内置 | Naver |
+0827 | 内置 | Naver:live |
+0828 | 上游失效 | nba |
+0829 | 上游失效 | nba:channel |
+0830 | 上游失效 | nba:embed |
+0831 | 上游失效 | nba:watch |
+0832 | 上游失效 | nba:watch:collection |
+0833 | 上游失效 | nba:watch:embed |
+0834 | 内置 | NBC |
+0835 | 内置 | NBCNews |
+0836 | 内置 | nbcolympics |
+0837 | 上游失效 | nbcolympics:stream |
+0838 | 上游失效 | NBCSports |
+0839 | 上游失效 | NBCSportsStream |
+0840 | 上游失效 | NBCSportsVPlayer |
+0841 | 内置 | NBCStations |
+0842 | 内置 | ndr | NDR.de - Norddeutscher Rundfunk
+0843 | 内置 | ndr:embed |
+0844 | 内置 | ndr:embed:base |
+0845 | 上游失效 | NDTV |
+0846 | 内置 | nebula:channel |
+0847 | 内置 | nebula:media |
+0848 | 内置 | nebula:season |
+0849 | 内置 | nebula:subscriptions |
+0850 | 内置 | nebula:video |
+0851 | 内置 | NekoHacker |
+0852 | 内置 | Nest |
+0853 | 内置 | NestClip |
+0854 | 内置 | NetAppCollection |
+0855 | 内置 | NetAppVideo |
+0856 | 内置 | netease:album | 网易云音乐 - 专辑
+0857 | 内置 | netease:djradio | 网易云音乐 - 电台
+0858 | 内置 | netease:mv | 网易云音乐 - MV
+0859 | 内置 | netease:playlist | 网易云音乐 - 歌单
+0860 | 内置 | netease:program | 网易云音乐 - 电台节目
+0861 | 内置 | netease:singer | 网易云音乐 - 歌手
+0862 | 内置 | netease:song | 网易云音乐
+0863 | 内置 | NetPlusTV |
+0864 | 内置 | NetPlusTVLive |
+0865 | 内置 | NetPlusTVRecordings |
+0866 | 内置 | Netzkino |
+0867 | 内置 | Newgrounds |
+0868 | 内置 | Newgrounds:playlist |
+0869 | 内置 | Newgrounds:user |
+0870 | 内置 | NewsPicks |
+0871 | 内置 | Newsy |
+0872 | 内置 | Nexx |
+0873 | 内置 | NexxEmbed |
+0874 | 内置 | nfb | nfb.ca and onf.ca films and episodes
+0875 | 内置 | nfb:series | nfb.ca and onf.ca series
+0876 | 内置 | NFHSNetwork |
+0877 | 内置 | nfl.com |
+0878 | 内置 | nfl.com:article |
+0879 | 内置 | nfl.com:plus:episode |
+0880 | 内置 | nfl.com:plus:replay |
+0881 | 内置 | NhkForSchoolBangumi |
+0882 | 内置 | NhkForSchoolProgramList |
+0883 | 内置 | NhkForSchoolSubject | Portal page for each school subjects, like Japanese (kokugo, 国語) or math (sansuu/suugaku or 算数・数学)
+0884 | 内置 | NhkRadioNewsPage |
+0885 | 内置 | NhkRadiru | NHK らじる (Radiru/Rajiru)
+0886 | 内置 | NhkRadiruLive |
+0887 | 内置 | NhkVod |
+0888 | 内置 | NhkVodProgram |
+0889 | 内置 | nhl.com |
+0890 | 内置 | nick.com |
+0891 | 内置 | niconico | ニコニコ動画
+0892 | 内置 | niconico:channel |
+0893 | 内置 | niconico:history | NicoNico user history or likes. Requires cookies.
+0894 | 内置 | niconico:live | ニコニコ生放送
+0895 | 内置 | niconico:playlist |
+0896 | 内置 | niconico:series |
+0897 | 内置 | niconico:tag | NicoNico video tag URLs
+0898 | 内置 | NiconicoChannelPlus | ニコニコチャンネルプラス
+0899 | 内置 | NiconicoChannelPlus:channel:lives | ニコニコチャンネルプラス - チャンネル - ライブリスト. nicochannel.jp/channel/lives
+0900 | 内置 | NiconicoChannelPlus:channel:videos | ニコニコチャンネルプラス - チャンネル - 動画リスト. nicochannel.jp/channel/videos
+0901 | 内置 | NiconicoUser |
+0902 | 内置 | nicovideo:search | Nico video search
+0903 | 内置 | nicovideo:search:date | Nico video search, newest first
+0904 | 内置 | nicovideo:search_url | Nico video search URLs
+0905 | 内置 | NinaProtocol |
+0906 | 内置 | Nintendo |
+0907 | 内置 | Nitter |
+0908 | 内置 | njoy | N-JOY
+0909 | 内置 | njoy:embed |
+0910 | 内置 | NobelPrize |
+0911 | 内置 | NoicePodcast |
+0912 | 内置 | NonkTube |
+0913 | 内置 | NoodleMagazine |
+0914 | 内置 | NOSNLArticle |
+0915 | 内置 | Nova | TN.cz, Prásk.tv, Nova.cz, Novaplus.cz, FANDA.tv, Krásná.cz and Doma.cz
+0916 | 内置 | NovaEmbed |
+0917 | 内置 | NovaPlay |
+0918 | 内置 | NowCanal |
+0919 | 内置 | nowness |
+0920 | 内置 | nowness:playlist |
+0921 | 内置 | nowness:series |
+0922 | 上游失效 | Noz |
+0923 | 内置 | npo | npo.nl, ntr.nl, omroepwnl.nl, zapp.nl and npo3.nl
+0924 | 内置 | npo.nl:live |
+0925 | 内置 | npo.nl:radio |
+0926 | 内置 | npo.nl:radio:fragment |
+0927 | 内置 | Npr |
+0928 | 内置 | NRK |
+0929 | 内置 | NRKPlaylist |
+0930 | 内置 | NRKRadioPodkast |
+0931 | 内置 | NRKSkole | NRK Skole
+0932 | 内置 | NRKTV | NRK TV and NRK Radio
+0933 | 内置 | NRKTVDirekte | NRK TV Direkte and NRK Radio Direkte
+0934 | 内置 | NRKTVEpisode |
+0935 | 内置 | NRKTVEpisodes |
+0936 | 内置 | NRKTVSeason |
+0937 | 内置 | NRKTVSeries |
+0938 | 上游失效 | NRLTV |
+0939 | 内置 | nts.live |
+0940 | 内置 | ntv.ru |
+0941 | 内置 | NubilesPorn |
+0942 | 内置 | Nuvid |
+0943 | 内置 | NYTimes |
+0944 | 内置 | NYTimesArticle |
+0945 | 内置 | NYTimesCookingGuide |
+0946 | 内置 | NYTimesCookingRecipe |
+0947 | 内置 | nzherald |
+0948 | 内置 | NZOnScreen |
+0949 | 内置 | NZZ |
+0950 | 内置 | ocw.mit.edu |
+0951 | 内置 | Odnoklassniki |
+0952 | 内置 | OfTV |
+0953 | 内置 | OfTVPlaylist |
+0954 | 上游失效 | OktoberfestTV |
+0955 | 内置 | OlympicsReplay |
+0956 | 内置 | Omnyfm |
+0957 | 内置 | OmnyfmPlaylist |
+0958 | 内置 | OmnyfmShow |
+0959 | 内置 | on24 | ON24
+0960 | 内置 | OnDemandChinaEpisode |
+0961 | 内置 | OnDemandKorea |
+0962 | 内置 | OnDemandKoreaProgram |
+0963 | 内置 | OneFootball |
+0964 | 内置 | OnePlacePodcast |
+0965 | 内置 | onet.pl |
+0966 | 内置 | onet.tv |
+0967 | 内置 | onet.tv:channel |
+0968 | 内置 | OnetMVP |
+0969 | 内置 | onsen | インターネットラジオステーション＜音泉＞
+0970 | 内置 | Opencast |
+0971 | 内置 | OpencastPlaylist |
+0972 | 内置 | orf:fm4:story | fm4.orf.at stories
+0973 | 内置 | orf:iptv | iptv.ORF.at
+0974 | 内置 | orf:on |
+0975 | 内置 | orf:podcast |
+0976 | 内置 | orf:radio |
+0977 | 内置 | OsnatelTV |
+0978 | 内置 | OsnatelTVLive |
+0979 | 内置 | OsnatelTVRecordings |
+0980 | 内置 | OutsideTV |
+0981 | 内置 | OwnCloud |
+0982 | 内置 | PacktPub |
+0983 | 内置 | PacktPubCourse |
+0984 | 内置 | PalcoMP3:artist |
+0985 | 内置 | PalcoMP3:song |
+0986 | 内置 | PalcoMP3:video |
+0987 | 内置 | PandaTv | pandalive.co.kr (팬더티비)
+0988 | 内置 | Panopto |
+0989 | 内置 | PanoptoList |
+0990 | 内置 | PanoptoPlaylist |
+0991 | 内置 | ParamountPressExpress |
+0992 | 内置 | Parler | Posts on parler.com
+0993 | 内置 | parliamentlive.tv | UK parliament videos
+0994 | 内置 | Parlview |
+0995 | 内置 | parti:livestream |
+0996 | 内置 | parti:video |
+0997 | 内置 | patreon |
+0998 | 内置 | patreon:campaign |
+0999 | 内置 | pbs | Public Broadcasting Service (PBS) and member stations: PBS: Public Broadcasting Service, APT - Alabama Public Television (WBIQ), GPB/Georgia Public Broadcasting (WGTV), Mississippi Public Broadcasting (WMPN), Nashville Public Television (WNPT), WFSU-TV (WFSU), WSRE (WSRE), WTCI (WTCI), WPBA/Channel 30 (WPBA), Alaska Public Media (KAKM), Arizona PBS (KAET), KNME-TV/Channel 5 (KNME), Vegas PBS (KLVX), AETN/ARKANSAS ETV NETWORK (KETS), KET (WKLE), WKNO/Channel 10 (WKNO), LPB/LOUISIANA PUBLIC BROADCASTING (WLPB), OETA (KETA), Ozarks Public Television (KOZK), WSIU Public Broadcasting (WSIU), KEET TV (KEET), KIXE/Channel 9 (KIXE), KPBS San Diego (KPBS), KQED (KQED), KVIE Public Television (KVIE), PBS SoCal/KOCE (KOCE), ValleyPBS (KVPT), CONNECTICUT PUBLIC TELEVISION (WEDH), KNPB Channel 5 (KNPB), SOPTV (KSYS), Rocky Mountain PBS (KRMA), KENW-TV3 (KENW), KUED Channel 7 (KUED), Wyoming PBS (KCWC), Colorado Public Television / KBDI 12 (KBDI), KBYU-TV (KBYU), Thirteen/WNET New York (WNET), WGBH/Channel 2 (WGBH), WGBY (WGBY), NJTV Public Media NJ (WNJT), WLIW21 (WLIW), mpt/Maryland Public Television (WMPB), WETA Television and Radio (WETA), WHYY (WHYY), PBS 39 (WLVT), WVPT - Your Source for PBS and More! (WVPT), Howard University Television (WHUT), WEDU PBS (WEDU), WGCU Public Media (WGCU), WPBT2 (WPBT), WUCF TV (WUCF), WUFT/Channel 5 (WUFT), WXEL/Channel 42 (WXEL), WLRN/Channel 17 (WLRN), WUSF Public Broadcasting (WUSF), ETV (WRLK), UNC-TV (WUNC), PBS Hawaii - Oceanic Cable Channel 10 (KHET), Idaho Public Television (KAID), KSPS (KSPS), OPB (KOPB), KWSU/Channel 10 & KTNW/Channel 31 (KWSU), WILL-TV (WILL), Network Knowledge - WSEC/Springfield (WSEC), WTTW11 (WTTW), Iowa Public Television/IPTV (KDIN), Nine Network (KETC), PBS39 Fort Wayne (WFWA), WFYI Indianapolis (WFYI), Milwaukee Public Television (WMVS), WNIN (WNIN), WNIT Public Television (WNIT), WPT (WPNE), WVUT/Channel 22 (WVUT), WEIU/Channel 51 (WEIU), WQPT-TV (WQPT), WYCC PBS Chicago (WYCC), WIPB-TV (WIPB), WTIU (WTIU), CET  (WCET), ThinkTVNetwork (WPTD), WBGU-TV (WBGU), WGVU TV (WGVU), NET1 (KUON), Pioneer Public Television (KWCM), SDPB Television (KUSD), TPT (KTCA), KSMQ (KSMQ), KPTS/Channel 8 (KPTS), KTWU/Channel 11 (KTWU), East Tennessee PBS (WSJK), WCTE-TV (WCTE), WLJT, Channel 11 (WLJT), WOSU TV (WOSU), WOUB/WOUC (WOUB), WVPB (WVPB), WKYU-PBS (WKYU), KERA 13 (KERA), MPBN (WCBB), Mountain Lake PBS (WCFE), NHPTV (WENH), Vermont PBS (WETK), witf (WITF), WQED Multimedia (WQED), WMHT Educational Telecommunications (WMHT), Q-TV (WDCQ), WTVS Detroit Public TV (WTVS), CMU Public Television (WCMU), WKAR-TV (WKAR), WNMU-TV Public TV 13 (WNMU), WDSE - WRPT (WDSE), WGTE TV (WGTE), Lakeland Public Television (KAWE), KMOS-TV - Channels 6.1, 6.2 and 6.3 (KMOS), MontanaPBS (KUSM), KRWG/Channel 22 (KRWG), KACV (KACV), KCOS/Channel 13 (KCOS), WCNY/Channel 24 (WCNY), WNED (WNED), WPBS (WPBS), WSKG Public TV (WSKG), WXXI (WXXI), WPSU (WPSU), WVIA Public Media Studios (WVIA), WTVI (WTVI), Western Reserve PBS (WNEO), WVIZ/PBS ideastream (WVIZ), KCTS 9 (KCTS), Basin PBS (KPBT), KUHT / Channel 8 (KUHT), KLRN (KLRN), KLRU (KLRU), WTJX Channel 12 (WTJX), WCVE PBS (WCVE), KBTC Public Television (KBTC)
+1000 | 内置 | PBSKids |
+1001 | 内置 | PearVideo |
+1002 | 内置 | PeekVids |
+1003 | 内置 | peer.tv |
+1004 | 内置 | PeerTube |
+1005 | 内置 | PeerTube:Playlist |
+1006 | 内置 | peloton |
+1007 | 内置 | peloton:live | Peloton Live
+1008 | 内置 | PerformGroup |
+1009 | 内置 | PGATour |
+1010 | 内置 | PhilharmonieDeParis | Philharmonie de Paris
+1011 | 内置 | phoenix.de |
+1012 | 内置 | Photobucket |
+1013 | 内置 | PiaLive |
+1014 | 内置 | Piapro |
+1015 | 内置 | picarto |
+1016 | 内置 | picarto:vod |
+1017 | 内置 | Piksel |
+1018 | 内置 | Pinkbike |
+1019 | 内置 | Pinterest |
+1020 | 内置 | PinterestCollection |
+1021 | 内置 | Piracy |
+1022 | 项目插件 | platform:share |
+1023 | 内置 | Platzi |
+1024 | 内置 | PlatziCourse |
+1025 | 内置 | play.tv | PLAY (formerly goplay.be)
+1026 | 内置 | player.sky.it |
+1027 | 内置 | PlayerFm |
+1028 | 内置 | PlaySuisse |
+1029 | 上游失效 | Playtvak | Playtvak.cz, iDNES.cz and Lidovky.cz
+1030 | 内置 | PlayVids |
+1031 | 内置 | pluralsight |
+1032 | 内置 | pluralsight:course |
+1033 | 上游失效 | PlutoTV |
+1034 | 内置 | PlyrEmbed |
+1035 | 内置 | PodbayFM |
+1036 | 内置 | PodbayFMChannel |
+1037 | 内置 | Podchaser |
+1038 | 上游失效 | podomatic |
+1039 | 内置 | PokerGo |
+1040 | 内置 | PokerGoCollection |
+1041 | 内置 | PolsatGo |
+1042 | 内置 | PolskieRadio |
+1043 | 内置 | polskieradio:audition |
+1044 | 内置 | polskieradio:category |
+1045 | 内置 | polskieradio:legacy |
+1046 | 内置 | polskieradio:player |
+1047 | 内置 | polskieradio:podcast |
+1048 | 内置 | polskieradio:podcast:list |
+1049 | 内置 | Popcorntimes |
+1050 | 内置 | PopcornTV |
+1051 | 内置 | Pornbox |
+1052 | 内置 | PornerBros |
+1053 | 内置 | PornFlip |
+1054 | 内置 | PornHub | PornHub and Thumbzilla
+1055 | 内置 | PornHubPagedVideoList |
+1056 | 内置 | PornHubPlaylist |
+1057 | 内置 | PornHubUser |
+1058 | 内置 | PornHubUserVideosUpload |
+1059 | 内置 | Pornotube |
+1060 | 上游失效 | PornoVoisines |
+1061 | 上游失效 | PornoXO |
+1062 | 内置 | PornTop |
+1063 | 内置 | PornTube |
+1064 | 内置 | Pr0gramm |
+1065 | 内置 | PrankCast |
+1066 | 内置 | PrankCastPost |
+1067 | 内置 | PremiershipRugby |
+1068 | 内置 | PressTV |
+1069 | 上游失效 | ProjectVeritas |
+1070 | 内置 | PRXAccount |
+1071 | 内置 | PRXSeries |
+1072 | 内置 | prxseries:search | PRX Series Search
+1073 | 内置 | prxstories:search | PRX Stories Search
+1074 | 内置 | PRXStory |
+1075 | 内置 | puhutv |
+1076 | 内置 | puhutv:serie |
+1077 | 内置 | Pyvideo |
+1078 | 内置 | QDance |
+1079 | 内置 | QingTing |
+1080 | 内置 | qqmusic | QQ音乐
+1081 | 内置 | qqmusic:album | QQ音乐 - 专辑
+1082 | 内置 | qqmusic:mv | QQ音乐 - MV
+1083 | 内置 | qqmusic:playlist | QQ音乐 - 歌单
+1084 | 内置 | qqmusic:singer | QQ音乐 - 歌手
+1085 | 内置 | qqmusic:toplist | QQ音乐 - 排行榜
+1086 | 内置 | QuantumTV |
+1087 | 内置 | QuantumTVLive |
+1088 | 内置 | QuantumTVRecordings |
+1089 | 上游失效 | R7 |
+1090 | 上游失效 | R7Article |
+1091 | 内置 | Radiko |
+1092 | 内置 | RadikoRadio |
+1093 | 上游失效 | radio.de |
+1094 | 内置 | Radio1Be |
+1095 | 内置 | radiocanada |
+1096 | 内置 | radiocanada:audiovideo |
+1097 | 内置 | radiofrance |
+1098 | 内置 | RadioFranceLive |
+1099 | 内置 | RadioFrancePodcast |
+1100 | 内置 | RadioFranceProfile |
+1101 | 内置 | RadioFranceProgramSchedule |
+1102 | 上游失效 | RadioJavan |
+1103 | 内置 | radiokapital |
+1104 | 内置 | radiokapital:show |
+1105 | 内置 | RadioRadicale |
+1106 | 内置 | RadioZetPodcast |
+1107 | 内置 | radlive |
+1108 | 内置 | radlive:channel |
+1109 | 内置 | radlive:season |
+1110 | 内置 | Rai |
+1111 | 内置 | RaiCultura |
+1112 | 内置 | RaiNews |
+1113 | 内置 | RaiPlay |
+1114 | 内置 | RaiPlayLive |
+1115 | 内置 | RaiPlayPlaylist |
+1116 | 内置 | RaiPlaySound |
+1117 | 内置 | RaiPlaySoundLive |
+1118 | 内置 | RaiPlaySoundPlaylist |
+1119 | 内置 | RaiSudtirol |
+1120 | 内置 | RayWenderlich |
+1121 | 内置 | RayWenderlichCourse |
+1122 | 内置 | RbgTum |
+1123 | 内置 | RbgTumCourse |
+1124 | 内置 | RbgTumNewCourse |
+1125 | 内置 | RCS |
+1126 | 内置 | RCSEmbeds |
+1127 | 内置 | RCSVarious |
+1128 | 内置 | RCTIPlus |
+1129 | 内置 | RCTIPlusSeries |
+1130 | 内置 | RCTIPlusTV |
+1131 | 上游失效 | RDS | RDS.ca
+1132 | 内置 | RedBull |
+1133 | 内置 | RedBullEmbed |
+1134 | 内置 | RedBullTV |
+1135 | 内置 | RedBullTVRrnContent |
+1136 | 内置 | Reddit |
+1137 | 内置 | RedGifs |
+1138 | 内置 | RedGifsSearch | Redgifs search
+1139 | 内置 | RedGifsUser | Redgifs user
+1140 | 内置 | RedTube |
+1141 | 上游失效 | RENTV |
+1142 | 上游失效 | RENTVArticle |
+1143 | 上游失效 | Restudy |
+1144 | 上游失效 | Reuters |
+1145 | 内置 | ReverbNation |
+1146 | 内置 | RideHome |
+1147 | 内置 | RinseFM |
+1148 | 内置 | RinseFMArtistPlaylist |
+1149 | 上游失效 | RockstarGames |
+1150 | 内置 | Rokfin |
+1151 | 内置 | rokfin:channel | Rokfin Channels
+1152 | 内置 | rokfin:search | Rokfin Search
+1153 | 内置 | rokfin:stack | Rokfin Stacks
+1154 | 内置 | RoosterTeeth |
+1155 | 内置 | RoosterTeethSeries |
+1156 | 内置 | RottenTomatoes |
+1157 | 内置 | RoyaLive |
+1158 | 内置 | Rozhlas |
+1159 | 内置 | RozhlasVltava |
+1160 | 上游失效 | RTBF |
+1161 | 内置 | RTDocumentry |
+1162 | 内置 | RTDocumentryPlaylist |
+1163 | 内置 | rte | Raidió Teilifís Éireann TV
+1164 | 内置 | rte:radio | Raidió Teilifís Éireann radio
+1165 | 内置 | rtl.lu:article |
+1166 | 内置 | rtl.lu:tele-vod |
+1167 | 内置 | rtl.nl | rtl.nl and rtlxl.nl
+1168 | 上游失效 | rtl2 |
+1169 | 内置 | RTLLuLive |
+1170 | 内置 | RTLLuRadio |
+1171 | 内置 | Rtmp |
+1172 | 内置 | RTNews |
+1173 | 内置 | RTP |
+1174 | 内置 | RTRFM |
+1175 | 上游失效 | RTS | RTS.ch
+1176 | 内置 | RTVCKaltura |
+1177 | 内置 | RTVCPlay |
+1178 | 内置 | RTVCPlayEmbed |
+1179 | 内置 | rtve.es:alacarta | RTVE a la carta and Play
+1180 | 内置 | rtve.es:audio | RTVE audio
+1181 | 内置 | rtve.es:live | RTVE.es live streams
+1182 | 内置 | rtve.es:program | RTVE.es programs
+1183 | 内置 | rtve.es:television |
+1184 | 内置 | rtvslo.si |
+1185 | 内置 | rtvslo.si:show |
+1186 | 内置 | RudoVideo |
+1187 | 内置 | Rule34Video |
+1188 | 内置 | Rumble |
+1189 | 内置 | RumbleChannel |
+1190 | 内置 | RumbleEmbed |
+1191 | 内置 | Ruptly |
+1192 | 内置 | rutube | Rutube videos
+1193 | 内置 | rutube:channel | Rutube channel
+1194 | 内置 | rutube:embed | Rutube embedded videos
+1195 | 内置 | rutube:movie | Rutube movies
+1196 | 内置 | rutube:person | Rutube person videos
+1197 | 内置 | rutube:playlist | Rutube playlists
+1198 | 内置 | rutube:tags | Rutube tags
+1199 | 上游失效 | Ruutu |
+1200 | 内置 | Ruv |
+1201 | 内置 | ruv.is:spila |
+1202 | 内置 | S4C |
+1203 | 内置 | S4CSeries |
+1204 | 内置 | safari | safaribooksonline.com online video
+1205 | 内置 | safari:api |
+1206 | 内置 | safari:course | safaribooksonline.com online courses
+1207 | 上游失效 | Saitosan |
+1208 | 内置 | SAKTV |
+1209 | 内置 | SAKTVLive |
+1210 | 内置 | SAKTVRecordings |
+1211 | 内置 | SaltTV |
+1212 | 内置 | SaltTVLive |
+1213 | 内置 | SaltTVRecordings |
+1214 | 内置 | SampleFocus |
+1215 | 内置 | Sangiin | 参議院インターネット審議中継 (archive)
+1216 | 内置 | SangiinInstruction |
+1217 | 内置 | Sapo | SAPO Vídeos
+1218 | 内置 | SaucePlus | Sauce+
+1219 | 内置 | SaucePlusChannel |
+1220 | 内置 | SBS | sbs.com.au
+1221 | 内置 | sbs.co.kr |
+1222 | 内置 | sbs.co.kr:allvod_program |
+1223 | 内置 | sbs.co.kr:programs_vod |
+1224 | 内置 | schooltv |
+1225 | 内置 | ScienceChannel |
+1226 | 内置 | Screen9 |
+1227 | 内置 | Screencast |
+1228 | 内置 | Screencastify |
+1229 | 内置 | ScreencastOMatic |
+1230 | 内置 | ScreenRec |
+1231 | 内置 | ScrippsNetworks |
+1232 | 内置 | scrippsnetworks:watch |
+1233 | 内置 | Scrolller |
+1234 | 上游失效 | sejm |
+1235 | 内置 | Sen |
+1236 | 上游失效 | SenalColombiaLive |
+1237 | 内置 | senate.gov |
+1238 | 内置 | senate.gov:isvp |
+1239 | 内置 | Servus |
+1240 | 上游失效 | Sexu |
+1241 | 内置 | SeznamZpravy |
+1242 | 内置 | SeznamZpravyArticle |
+1243 | 内置 | Shahid |
+1244 | 内置 | ShahidShow |
+1245 | 项目插件 | share:text |
+1246 | 内置 | SharePoint |
+1247 | 内置 | ShemarooMe |
+1248 | 内置 | Shiey |
+1249 | 内置 | showroom:live | SHOWROOM
+1250 | 内置 | showroom:vod |
+1251 | 内置 | ShugiinItvLive | 衆議院インターネット審議中継
+1252 | 内置 | ShugiinItvLiveRoom | 衆議院インターネット審議中継 (中継)
+1253 | 内置 | ShugiinItvVod | 衆議院インターネット審議中継 (ビデオライブラリ)
+1254 | 内置 | SibnetEmbed |
+1255 | 内置 | simplecast |
+1256 | 内置 | simplecast:episode |
+1257 | 内置 | simplecast:podcast |
+1258 | 内置 | Sina |
+1259 | 内置 | Skeb |
+1260 | 内置 | sky.it |
+1261 | 内置 | sky:news |
+1262 | 内置 | sky:news:story |
+1263 | 内置 | sky:sports |
+1264 | 内置 | sky:sports:news |
+1265 | 上游失效 | SkylineWebcams |
+1266 | 上游失效 | skynewsarabia:article |
+1267 | 上游失效 | skynewsarabia:video |
+1268 | 内置 | SkyNewsAU |
+1269 | 内置 | Slideshare |
+1270 | 内置 | SlidesLive |
+1271 | 内置 | Slutload |
+1272 | 内置 | smotrim |
+1273 | 内置 | smotrim:audio |
+1274 | 内置 | smotrim:live |
+1275 | 内置 | smotrim:playlist |
+1276 | 内置 | SnapchatSpotlight |
+1277 | 内置 | SoftWhiteUnderbelly |
+1278 | 内置 | Sohu |
+1279 | 内置 | SohuV |
+1280 | 内置 | SonyLIV |
+1281 | 内置 | SonyLIVSeries |
+1282 | 内置 | soop | sooplive.com
+1283 | 内置 | soop:catchstory | sooplive.com catch story
+1284 | 内置 | soop:live | sooplive.com livestreams
+1285 | 内置 | soop:user |
+1286 | 内置 | soundcloud |
+1287 | 内置 | soundcloud:playlist |
+1288 | 内置 | soundcloud:related |
+1289 | 内置 | soundcloud:search | Soundcloud search
+1290 | 内置 | soundcloud:set |
+1291 | 内置 | soundcloud:trackstation |
+1292 | 内置 | soundcloud:user |
+1293 | 内置 | soundcloud:user:permalink |
+1294 | 内置 | SoundcloudEmbed |
+1295 | 内置 | soundgasm |
+1296 | 内置 | soundgasm:profile |
+1297 | 内置 | southpark.cc.com |
+1298 | 内置 | southpark.cc.com:español |
+1299 | 内置 | southpark.de |
+1300 | 内置 | southpark.lat |
+1301 | 内置 | southparkstudios.co.uk |
+1302 | 内置 | southparkstudios.com.br |
+1303 | 内置 | southparkstudios.nu |
+1304 | 内置 | SovietsCloset |
+1305 | 内置 | SovietsClosetPlaylist |
+1306 | 内置 | SpankBang |
+1307 | 内置 | SpankBangPlaylist |
+1308 | 内置 | Spiegel |
+1309 | 内置 | Sport5 |
+1310 | 上游失效 | SportBox |
+1311 | 内置 | sporteurope |
+1312 | 内置 | Spreaker |
+1313 | 内置 | SpreakerShow |
+1314 | 内置 | SproutVideo |
+1315 | 内置 | sr:mediathek | Saarländischer Rundfunk
+1316 | 内置 | SRGSSR |
+1317 | 内置 | SRGSSRPlay | srf.ch, rts.ch, rsi.ch, rtr.ch and swissinfo.ch play sites
+1318 | 内置 | StacommuLive |
+1319 | 内置 | StacommuVOD |
+1320 | 内置 | StagePlusVODConcert |
+1321 | 内置 | startrek | STAR TREK
+1322 | 内置 | startv |
+1323 | 内置 | Steam |
+1324 | 内置 | SteamCommunity |
+1325 | 内置 | SteamCommunityBroadcast |
+1326 | 内置 | StoryFire |
+1327 | 内置 | StoryFireSeries |
+1328 | 内置 | StoryFireUser |
+1329 | 内置 | Streaks |
+1330 | 内置 | Streamable |
+1331 | 内置 | StreamCZ |
+1332 | 内置 | StreetVoice |
+1333 | 内置 | Stripchat |
+1334 | 内置 | stv:player |
+1335 | 内置 | stvr | Slovak Television and Radio (formerly RTVS)
+1336 | 内置 | Subsplash |
+1337 | 内置 | subsplash:playlist |
+1338 | 内置 | Substack |
+1339 | 内置 | SunPorno |
+1340 | 内置 | sverigesradio:episode |
+1341 | 内置 | sverigesradio:publication |
+1342 | 内置 | svt:page |
+1343 | 内置 | svt:play | SVT Play and Öppet arkiv
+1344 | 内置 | svt:play:series |
+1345 | 内置 | Syfy |
+1346 | 内置 | SztvHu |
+1347 | 上游失效 | t-online.de |
+1348 | 上游失效 | Tagesschau |
+1349 | 内置 | TapTapApp |
+1350 | 内置 | TapTapAppIntl |
+1351 | 内置 | TapTapMoment |
+1352 | 内置 | TapTapPostIntl |
+1353 | 内置 | tarangplus:episodes |
+1354 | 内置 | tarangplus:playlist |
+1355 | 内置 | tarangplus:video |
+1356 | 上游失效 | Tass |
+1357 | 内置 | TBS |
+1358 | 内置 | TBSJPEpisode |
+1359 | 内置 | TBSJPPlaylist |
+1360 | 内置 | TBSJPProgram |
+1361 | 上游失效 | Teachable |
+1362 | 内置 | TeachableCourse |
+1363 | 上游失效 | teachertube | teachertube.com videos
+1364 | 上游失效 | teachertube:user:collection | teachertube.com user and collection videos
+1365 | 上游失效 | TeachingChannel |
+1366 | 内置 | Teamcoco |
+1367 | 内置 | TeamTreeHouse |
+1368 | 内置 | techtv.mit.edu |
+1369 | 内置 | TedEmbed |
+1370 | 内置 | TedPlaylist |
+1371 | 内置 | TedSeries |
+1372 | 内置 | TedTalk |
+1373 | 内置 | Tele13 |
+1374 | 内置 | Tele5 |
+1375 | 内置 | TeleBruxelles |
+1376 | 内置 | TelecaribePlay |
+1377 | 内置 | Telecinco | telecinco.es, cuatro.com and mediaset.es
+1378 | 内置 | Telegraaf |
+1379 | 内置 | telegram:embed |
+1380 | 上游失效 | TeleMB |
+1381 | 上游失效 | Telemundo |
+1382 | 内置 | TeleQuebec |
+1383 | 内置 | TeleQuebecEmission |
+1384 | 内置 | TeleQuebecLive |
+1385 | 内置 | TeleQuebecSquat |
+1386 | 内置 | TeleQuebecVideo |
+1387 | 上游失效 | TeleTask |
+1388 | 内置 | Telewebion |
+1389 | 内置 | TennisTV |
+1390 | 内置 | TestURL |
+1391 | 内置 | TF1 |
+1392 | 上游失效 | TFO |
+1393 | 内置 | theatercomplextown:ppv |
+1394 | 内置 | theatercomplextown:vod |
+1395 | 内置 | TheChosen |
+1396 | 上游失效 | TheChosenGroup |
+1397 | 内置 | TheGuardianPodcast |
+1398 | 内置 | TheGuardianPodcastPlaylist |
+1399 | 内置 | TheHighWire |
+1400 | 内置 | TheIntercept |
+1401 | 内置 | ThePlatform |
+1402 | 内置 | ThePlatformFeed |
+1403 | 内置 | TheStar |
+1404 | 内置 | TheSun |
+1405 | 内置 | TheWeatherChannel |
+1406 | 内置 | ThisAmericanLife |
+1407 | 内置 | ThisOldHouse |
+1408 | 内置 | ThisVid |
+1409 | 内置 | ThisVidMember |
+1410 | 内置 | ThisVidPlaylist |
+1411 | 内置 | ThreeSpeak |
+1412 | 内置 | ThreeSpeakUser |
+1413 | 内置 | TikTok |
+1414 | 内置 | tiktok:collection |
+1415 | 上游失效 | tiktok:effect |
+1416 | 内置 | tiktok:live |
+1417 | 上游失效 | tiktok:sound |
+1418 | 上游失效 | tiktok:tag |
+1419 | 内置 | tiktok:user |
+1420 | 内置 | TLC |
+1421 | 内置 | TMZ |
+1422 | 内置 | TNAFlix |
+1423 | 内置 | TNAFlixNetworkEmbed |
+1424 | 内置 | toggle |
+1425 | 内置 | toggo |
+1426 | 内置 | tokfm:audition |
+1427 | 内置 | tokfm:podcast |
+1428 | 内置 | ToonGoggles |
+1429 | 内置 | tou.tv |
+1430 | 内置 | toutiao | 今日头条
+1431 | 上游失效 | Toypics | Toypics video
+1432 | 上游失效 | ToypicsUser | Toypics user profile
+1433 | 内置 | TravelChannel |
+1434 | 内置 | TrtCocukVideo |
+1435 | 内置 | TrtWorld |
+1436 | 内置 | TrueID |
+1437 | 内置 | TruNews |
+1438 | 内置 | Truth |
+1439 | 内置 | ttinglive | 띵라이브 (formerly FlexTV)
+1440 | 上游失效 | Tube8 |
+1441 | 内置 | TubeTuGraz | tube.tugraz.at
+1442 | 内置 | TubeTuGrazSeries |
+1443 | 内置 | tubitv |
+1444 | 内置 | tubitv:series |
+1445 | 内置 | Tumblr |
+1446 | 内置 | tunein:embed |
+1447 | 内置 | tunein:podcast |
+1448 | 内置 | tunein:podcast:program |
+1449 | 内置 | tunein:shortener |
+1450 | 内置 | tunein:station |
+1451 | 内置 | tv.dfb.de |
+1452 | 内置 | TV2 |
+1453 | 内置 | TV2Article |
+1454 | 内置 | TV2DK |
+1455 | 内置 | TV2DKBornholmPlay |
+1456 | 内置 | tv2play.hu |
+1457 | 内置 | tv2playseries.hu |
+1458 | 内置 | TV4 | tv4.se and tv4play.se
+1459 | 内置 | TV5MONDE |
+1460 | 内置 | tv5unis |
+1461 | 内置 | tv5unis:video |
+1462 | 内置 | tv8.it |
+1463 | 内置 | tv8.it:live | TV8 Live
+1464 | 内置 | tv8.it:playlist | TV8 Playlist
+1465 | 内置 | TVANouvelles |
+1466 | 内置 | TVANouvellesArticle |
+1467 | 内置 | tvaplus | TVA+
+1468 | 内置 | TVC |
+1469 | 内置 | TVCArticle |
+1470 | 内置 | TVer |
+1471 | 内置 | tver:olympic |
+1472 | 内置 | tvigle | Интернет-телевидение Tvigle.ru
+1473 | 内置 | TVIPlayer |
+1474 | 上游失效 | TVN24 |
+1475 | 内置 | tvnoe | Televize Noe
+1476 | 内置 | TVO |
+1477 | 内置 | tvopengr:embed | tvopen.gr embedded videos
+1478 | 内置 | tvopengr:watch | tvopen.gr (and ethnos.gr) videos
+1479 | 内置 | tvp | Telewizja Polska
+1480 | 内置 | tvp:embed | Telewizja Polska
+1481 | 内置 | tvp:stream |
+1482 | 内置 | tvp:vod |
+1483 | 内置 | tvp:vod:series |
+1484 | 内置 | TVPlayHome |
+1485 | 内置 | tvw |
+1486 | 内置 | tvw:news |
+1487 | 内置 | tvw:tvchannels |
+1488 | 内置 | Tweakers |
+1489 | 内置 | TwitCasting |
+1490 | 内置 | TwitCastingLive |
+1491 | 内置 | TwitCastingUser |
+1492 | 内置 | twitch:clips |
+1493 | 内置 | twitch:collection |
+1494 | 内置 | twitch:stream |
+1495 | 内置 | twitch:videos |
+1496 | 内置 | twitch:videos:clips |
+1497 | 内置 | twitch:videos:collections |
+1498 | 内置 | twitch:vod |
+1499 | 内置 | twitter |
+1500 | 内置 | twitter:amplify |
+1501 | 内置 | twitter:broadcast |
+1502 | 内置 | twitter:card |
+1503 | 内置 | twitter:event |
+1504 | 内置 | twitter:shortener |
+1505 | 内置 | twitter:spaces |
+1506 | 内置 | Txxx |
+1507 | 内置 | udemy |
+1508 | 内置 | udemy:course |
+1509 | 内置 | UDNEmbed | 聯合影音
+1510 | 内置 | UFCTV |
+1511 | 上游失效 | ukcolumn |
+1512 | 内置 | UlizaPlayer |
+1513 | 内置 | UlizaPortal | ulizaportal.jp
+1514 | 内置 | umg:de | Universal Music Deutschland
+1515 | 内置 | UnicodeBOM |
+1516 | 内置 | Unistra |
+1517 | 内置 | UnitedNationsWebTv |
+1518 | 上游失效 | Unity |
+1519 | 内置 | uol.com.br |
+1520 | 内置 | uplynk |
+1521 | 内置 | uplynk:preplay |
+1522 | 上游失效 | Urort | NRK P3 Urørt
+1523 | 内置 | URPlay |
+1524 | 内置 | USANetwork |
+1525 | 内置 | USAToday |
+1526 | 内置 | ustream |
+1527 | 内置 | ustream:channel |
+1528 | 内置 | ustudio |
+1529 | 内置 | ustudio:embed |
+1530 | 上游失效 | Varzesh3 |
+1531 | 内置 | Vbox7 |
+1532 | 内置 | Veo |
+1533 | 内置 | Vevo |
+1534 | 内置 | VevoPlaylist |
+1535 | 上游失效 | VGTV | VGTV, BTTV, FTV, Aftenposten and Aftonbladet
+1536 | 内置 | vh1.com |
+1537 | 内置 | vhx:embed |
+1538 | 上游失效 | vice |
+1539 | 上游失效 | vice:article |
+1540 | 上游失效 | vice:show |
+1541 | 上游失效 | Viddler |
+1542 | 内置 | Videa |
+1543 | 内置 | video.arnes.si | Arnes Video
+1544 | 内置 | video.google:search | Google Video search
+1545 | 内置 | video.sky.it |
+1546 | 内置 | video.sky.it:live |
+1547 | 内置 | VideoKenPlayer |
+1548 | 内置 | VideoPress |
+1549 | 内置 | Vidflex |
+1550 | 内置 | Vidio |
+1551 | 内置 | VidioLive |
+1552 | 内置 | VidioPremier |
+1553 | 内置 | VidLii |
+1554 | 内置 | Vidly |
+1555 | 内置 | vids.io |
+1556 | 内置 | Vidyard |
+1557 | 内置 | viewlift |
+1558 | 内置 | viewlift:embed |
+1559 | 内置 | ViewSource |
+1560 | 内置 | Viidea |
+1561 | 内置 | vimeo |
+1562 | 内置 | vimeo:album |
+1563 | 内置 | vimeo:channel |
+1564 | 内置 | vimeo:event |
+1565 | 内置 | vimeo:group |
+1566 | 内置 | vimeo:likes | Vimeo user likes
+1567 | 内置 | vimeo:ondemand |
+1568 | 内置 | vimeo:pro |
+1569 | 内置 | vimeo:review | Review pages on vimeo
+1570 | 内置 | vimeo:user |
+1571 | 内置 | vimeo:watchlater | Vimeo watch later list, ":vimeowatchlater" keyword (requires authentication)
+1572 | 内置 | ViMP |
+1573 | 内置 | ViMP:Playlist |
+1574 | 内置 | Viously |
+1575 | 上游失效 | Viqeo |
+1576 | 内置 | Visir | Vísir
+1577 | 内置 | Viu |
+1578 | 内置 | viu:ott |
+1579 | 内置 | viu:playlist |
+1580 | 内置 | ViuOTTIndonesia |
+1581 | 内置 | vk | VK
+1582 | 内置 | vk:uservideos | VK - User's Videos
+1583 | 内置 | vk:wallpost |
+1584 | 内置 | VKPlay |
+1585 | 内置 | VKPlayLive |
+1586 | 内置 | vm.tiktok |
+1587 | 内置 | Vocaroo |
+1588 | 内置 | VODPlatform |
+1589 | 上游失效 | voicy |
+1590 | 上游失效 | voicy:channel |
+1591 | 内置 | volejtv:category |
+1592 | 内置 | volejtv:club |
+1593 | 内置 | volejtv:match |
+1594 | 内置 | VoxMedia |
+1595 | 内置 | VoxMediaVolume |
+1596 | 内置 | vpro | npo.nl, ntr.nl, omroepwnl.nl, zapp.nl and npo3.nl
+1597 | 内置 | vqq:series |
+1598 | 内置 | vqq:video |
+1599 | 内置 | vrsquare | VR SQUARE
+1600 | 内置 | vrsquare:channel |
+1601 | 内置 | vrsquare:search |
+1602 | 内置 | vrsquare:section |
+1603 | 内置 | VRT | VRT NWS, Flanders News, Flandern Info and Sporza
+1604 | 内置 | vrtmax | VRT MAX (formerly VRT NU)
+1605 | 内置 | VTM |
+1606 | 内置 | VTV |
+1607 | 内置 | VTVGo |
+1608 | 内置 | VTXTV |
+1609 | 内置 | VTXTVLive |
+1610 | 内置 | VTXTVRecordings |
+1611 | 上游失效 | Walla |
+1612 | 内置 | WalyTV |
+1613 | 内置 | WalyTVLive |
+1614 | 内置 | WalyTVRecordings |
+1615 | 内置 | washingtonpost |
+1616 | 内置 | washingtonpost:article |
+1617 | 内置 | wat.tv |
+1618 | 内置 | WatchESPN |
+1619 | 内置 | WDR |
+1620 | 内置 | WDRElefant |
+1621 | 内置 | WDRPage |
+1622 | 内置 | web.archive:youtube | web.archive.org saved youtube videos, "ytarchive:" prefix
+1623 | 内置 | Webcamerapl |
+1624 | 内置 | Webcaster |
+1625 | 内置 | WebcasterFeed |
+1626 | 内置 | WebOfStories |
+1627 | 内置 | WebOfStoriesPlaylist |
+1628 | 内置 | Weibo |
+1629 | 内置 | WeiboUser |
+1630 | 内置 | WeiboVideo |
+1631 | 上游失效 | WeiqiTV | WQTV
+1632 | 内置 | wetv:episode |
+1633 | 内置 | WeTvSeries |
+1634 | 内置 | Weverse |
+1635 | 内置 | WeverseLive |
+1636 | 内置 | WeverseLiveTab |
+1637 | 内置 | WeverseMedia |
+1638 | 内置 | WeverseMediaTab |
+1639 | 内置 | WeverseMoment |
+1640 | 内置 | WeVidi |
+1641 | 上游失效 | whowatch |
+1642 | 内置 | Whyp |
+1643 | 内置 | wikimedia.org |
+1644 | 内置 | Wimbledon |
+1645 | 内置 | WimTV |
+1646 | 内置 | WinSportsVideo |
+1647 | 内置 | Wistia |
+1648 | 内置 | WistiaChannel |
+1649 | 内置 | WistiaPlaylist |
+1650 | 内置 | wnl | npo.nl, ntr.nl, omroepwnl.nl, zapp.nl and npo3.nl
+1651 | 内置 | wordpress:mb.miniAudioPlayer |
+1652 | 内置 | wordpress:playlist |
+1653 | 内置 | WorldStarHipHop |
+1654 | 内置 | wppilot |
+1655 | 内置 | wppilot:channels |
+1656 | 内置 | wrestleuniverse:ppv |
+1657 | 内置 | wrestleuniverse:vod |
+1658 | 内置 | WSJ | Wall Street Journal
+1659 | 内置 | WSJArticle |
+1660 | 内置 | WWE |
+1661 | 内置 | wyborcza:video |
+1662 | 内置 | WyborczaPodcast |
+1663 | 内置 | wykop:dig |
+1664 | 内置 | wykop:dig:comment |
+1665 | 内置 | wykop:post |
+1666 | 内置 | wykop:post:comment |
+1667 | 内置 | XboxClips |
+1668 | 内置 | XHamster |
+1669 | 内置 | XHamsterEmbed |
+1670 | 内置 | XHamsterUser |
+1671 | 内置 | XiaoHongShu | 小红书
+1672 | 内置 | ximalaya | 喜马拉雅FM
+1673 | 内置 | ximalaya:album | 喜马拉雅FM 专辑
+1674 | 内置 | Xinpianchang | 新片场
+1675 | 上游失效 | XMinus |
+1676 | 内置 | XNXX |
+1677 | 内置 | XVideos |
+1678 | 内置 | xvideos:quickies |
+1679 | 内置 | XXXYMovies |
+1680 | 内置 | yahoo |
+1681 | 内置 | yahoo:japannews | Yahoo! Japan News
+1682 | 内置 | yahoo:search |
+1683 | 内置 | YandexDisk |
+1684 | 内置 | yandexmusic:album | Яндекс.Музыка - Альбом
+1685 | 内置 | yandexmusic:artist:albums | Яндекс.Музыка - Артист - Альбомы
+1686 | 内置 | yandexmusic:artist:tracks | Яндекс.Музыка - Артист - Треки
+1687 | 内置 | yandexmusic:playlist | Яндекс.Музыка - Плейлист
+1688 | 内置 | yandexmusic:track | Яндекс.Музыка - Трек
+1689 | 内置 | YandexVideo |
+1690 | 内置 | YandexVideoPreview |
+1691 | 上游失效 | YapFiles |
+1692 | 上游失效 | Yappy |
+1693 | 内置 | YappyProfile |
+1694 | 内置 | yfanefa |
+1695 | 内置 | YleAreena |
+1696 | 内置 | YouJizz |
+1697 | 内置 | youku | 优酷
+1698 | 内置 | youku:show |
+1699 | 内置 | YouNowChannel |
+1700 | 内置 | YouNowLive |
+1701 | 内置 | YouNowMoment |
+1702 | 内置 | YouPorn |
+1703 | 内置 | YouPornCategory | YouPorn category, with sorting, filtering and pagination
+1704 | 内置 | YouPornChannel | YouPorn channel, with sorting and pagination
+1705 | 内置 | YouPornCollection | YouPorn collection (user playlist), with sorting and pagination
+1706 | 内置 | YouPornStar | YouPorn Pornstar, with description, sorting and pagination
+1707 | 内置 | YouPornTag | YouPorn tag (porntags), with sorting, filtering and pagination
+1708 | 内置 | YouPornVideos | YouPorn video (browse) playlists, with sorting, filtering and pagination
+1709 | 内置 | youtube | YouTube
+1710 | 内置 | youtube:clip |
+1711 | 内置 | youtube:consent |
+1712 | 内置 | youtube:favorites | YouTube liked videos; ":ytfav" keyword (requires cookies)
+1713 | 内置 | youtube:history | Youtube watch history; ":ythis" keyword (requires cookies)
+1714 | 内置 | youtube:music:search_url | YouTube music search URLs with selectable sections, e.g. #songs
+1715 | 内置 | youtube:notif | YouTube notifications; ":ytnotif" keyword (requires cookies)
+1716 | 内置 | youtube:playlist | YouTube playlists
+1717 | 内置 | youtube:recommended | YouTube recommended videos; ":ytrec" keyword
+1718 | 内置 | youtube:search | YouTube search
+1719 | 内置 | youtube:search_url | YouTube search URLs with sorting and filter support
+1720 | 内置 | youtube:shorts:pivot:audio | YouTube Shorts audio pivot (Shorts using audio of a given video)
+1721 | 内置 | youtube:subscriptions | YouTube subscriptions feed; ":ytsubs" keyword (requires cookies)
+1722 | 内置 | youtube:tab | YouTube Tabs
+1723 | 内置 | youtube:truncated_id |
+1724 | 内置 | youtube:truncated_url |
+1725 | 内置 | youtube:user | YouTube user videos; "ytuser:" prefix
+1726 | 内置 | youtube:watchlater | Youtube watch later list; ":ytwatchlater" keyword (requires cookies)
+1727 | 内置 | YoutubeLivestreamEmbed | YouTube livestream embeds
+1728 | 内置 | YoutubeYtBe | youtu.be
+1729 | 内置 | Zaiko |
+1730 | 内置 | ZaikoETicket |
+1731 | 内置 | zan | Z-aN
+1732 | 内置 | Zapiks |
+1733 | 内置 | Zattoo |
+1734 | 内置 | ZattooLive |
+1735 | 内置 | ZattooMovies |
+1736 | 内置 | ZattooRecordings |
+1737 | 内置 | zdf |
+1738 | 内置 | zdf:channel |
+1739 | 上游失效 | ZeeNews |
+1740 | 内置 | ZenPorn |
+1741 | 内置 | ZetlandDKArticle |
+1742 | 内置 | Zhihu |
+1743 | 内置 | zingmp3 | zingmp3.vn
+1744 | 内置 | zingmp3:album |
+1745 | 内置 | zingmp3:chart-home |
+1746 | 内置 | zingmp3:chart-music-video |
+1747 | 内置 | zingmp3:hub |
+1748 | 内置 | zingmp3:liveradio |
+1749 | 内置 | zingmp3:podcast |
+1750 | 内置 | zingmp3:podcast-episode |
+1751 | 内置 | zingmp3:user |
+1752 | 内置 | zingmp3:week-chart |
+1753 | 内置 | zoom |
+1754 | 内置 | zoom:clips |
+1755 | 内置 | Zype |

@@ -1,2 +1,3 @@
-# Keep this file ready for a future release minification pass. Debug and initial
-# release builds intentionally retain readable diagnostics for device testing.
+# yt-dlp JSON is mapped reflectively by Jackson; keep the library's data models.
+-keep class com.yausername.youtubedl_android.mapper.** { *; }
+-keepattributes Signature,*Annotation*,InnerClasses,EnclosingMethod

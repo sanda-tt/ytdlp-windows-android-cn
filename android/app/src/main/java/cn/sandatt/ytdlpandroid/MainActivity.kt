@@ -1,6 +1,7 @@
 package cn.sandatt.ytdlpandroid
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -36,6 +37,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) receiveShare(intent)
         enableEdgeToEdge()
         setContent {
             VideoDownloaderTheme {
@@ -46,6 +48,18 @@ class MainActivity : ComponentActivity() {
             }
         }
         viewModel.resumeQueuedDownloads(this)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        receiveShare(intent)
+    }
+
+    private fun receiveShare(intent: Intent) {
+        if (intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
+            intent.getStringExtra(Intent.EXTRA_TEXT)?.let(viewModel::setLink)
+        }
     }
 
     private fun requestDownload() {
