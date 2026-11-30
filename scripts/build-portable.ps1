@@ -44,6 +44,8 @@ $settings = [ordered]@{
     output_template = '%(uploader)s\%(title)s.%(ext)s'; selected_format = '0'; video_format = '0'
     workers_number = 1; ignore_errors = $false; retries = 5; native_hls = $true; ignore_config = $true
 }
+$defaults = Get-Content -LiteralPath (Join-Path $projectRoot 'src\yt-dlg-defaults.json') -Raw | ConvertFrom-Json -AsHashtable
+foreach ($key in $defaults.Keys) { if (-not $settings.Contains($key)) { $settings[$key] = $defaults[$key] } }
 $settings | ConvertTo-Json -Depth 5 -Compress | Set-Content -LiteralPath (Join-Path $OutputRoot 'data\yt-dlg\settings.json') -Encoding utf8NoBOM
 $launcher = Start-Process -FilePath (Join-Path $OutputRoot '启动下载器.exe') -ArgumentList '--apply','res' -PassThru -Wait -WindowStyle Hidden
 if ($launcher.ExitCode -ne 0) { throw '默认配置生成失败。' }
