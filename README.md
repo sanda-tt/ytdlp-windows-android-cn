@@ -4,22 +4,24 @@
 
 ## 下载
 
-| 平台 | 当前版本 | 安装包 | 大小 |
-| --- | --- | --- | --- |
-| Windows x64 快捷版 | 1.1.1 | [下载单文件 EXE](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/v1.1.1/VideoDownloader-Quick-1.1.1.exe) | 约 114 MiB |
-| Windows x64 完整版 | 1.1.1 | [下载便携 ZIP](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/v1.1.1/ytdlp-windows-cn-1.1.1.zip) | 约 114 MiB |
-| Android ARM64 | 0.2.1 | [下载 APK，近年手机优先选](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/android-v0.2.1/ytdlp-android-0.2.1-arm64-v8a.apk) | 79.3 MiB |
-| Android 32 位 ARM | 0.2.1 | [下载 APK，旧设备使用](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/android-v0.2.1/ytdlp-android-0.2.1-armeabi-v7a.apk) | 56.5 MiB |
+**Windows 电脑优先下载“快捷版”，双击就能打开。Android 手机优先下载“常用手机版（64 位）”。每台设备只需要选一个，不用全部下载。**
 
-[Windows 更新说明](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/v1.1.1) · [Android 更新说明](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/android-v0.2.1) · [历史版本](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases)
+| 版本 | 适合谁 / 怎么使用 | 下载 |
+| --- | --- | --- |
+| **Windows 快捷版（推荐）** | 大多数 Windows 电脑用户；一个 EXE，双击启动，无需手动解压 | [下载快捷版 EXE](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/download-bundle-2026.11.30/VideoDownloader-Windows-Quick.exe) |
+| Windows 压缩包版（备选） | 希望保留独立程序目录、启动时选择清晰度的用户；先完整解压，再运行“启动下载器.exe” | [下载压缩包 ZIP](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/download-bundle-2026.11.30/VideoDownloader-Windows-Portable.zip) |
+| **Android 常用手机版 · 64 位（推荐）** | 绝大多数近年的安卓手机；下载 APK 后安装 | [下载常用手机版 APK](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/download-bundle-2026.11.30/VideoDownloader-Android-64bit.apk) |
+| Android 老手机版 · 32 位（备选） | 仅支持 32 位 ARM 的旧安卓设备；不确定时先选上面的常用手机版 | [下载老手机版 APK](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/download-bundle-2026.11.30/VideoDownloader-Android-32bit.apk) |
 
-Android 最低要求 Android 7.0。0.2.1 起使用独立发行密钥，Android 9 及以上通过签名轮换从旧测试版覆盖升级；Android 7/8 保留原签名兼容更新。正式 GitHub 发行不等于已上架应用商店。
+[四个版本的下载合集](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/download-bundle-2026.11.30) · [历史版本](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases)
+
+Windows 要求 64 位系统；Android 最低 Android 7.0。当前 Windows 版本为 1.1.1，Android 版本为 0.2.1。
 
 ## 使用
 
 **Windows 快捷版：** 只需下载一个 EXE，双击直接打开下载界面，默认最佳画质。首次启动自动释放运行组件，以后直接复用；不需要手动解压，也不在 EXE 旁散放说明文件。视频默认保存至用户 `Downloads/视频下载器/`，可在界面修改。组件及设置位于 `%LOCALAPPDATA%/SandaVideoDownloader/`，许可证保留在内部运行目录。
 
-**Windows 完整版：** 解压完整文件夹 → 运行 `启动下载器.exe` → 选择清晰度 → 粘贴链接 → 点击“增加”并开始下载。每行一个链接。视频保存在 `Downloads`，配置位于 `data`；保留 `tools`，移动后仍从启动器打开。
+**Windows 压缩包版（备选）：** 解压完整文件夹 → 运行 `启动下载器.exe` → 选择清晰度 → 粘贴链接 → 点击“增加”并开始下载。每行一个链接。视频保存在 `Downloads`，配置位于 `data`；保留 `tools`，移动后仍从启动器打开。
 
 **Android：** 安装对应架构 APK → 粘贴链接或完整分享文案 → 点击“下载视频”。也可从其他 App 的系统分享菜单选择本应用。当前界面自动选择可用视频画质，视频保存到系统 `Download/视频下载器/`；通知栏显示进度，支持取消与队列下载。
 

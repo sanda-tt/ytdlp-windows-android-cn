@@ -52,7 +52,7 @@ static class QualityLauncher {
         File.WriteAllText(Config, json.Serialize(config), new UTF8Encoding(false));
         File.WriteAllText(Preference, Sort(index));
         if (launch) {
-            var start = new ProcessStartInfo(gui) { WorkingDirectory = Root };
+            var start = new ProcessStartInfo(gui) { WorkingDirectory = Root, UseShellExecute = false };
             start.EnvironmentVariables["APPDATA"] = AppData;
             start.EnvironmentVariables["LOCALAPPDATA"] = AppData;
             Process.Start(start);
