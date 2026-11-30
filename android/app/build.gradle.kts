@@ -15,8 +15,8 @@ android {
         applicationId = "cn.sandatt.ytdlpandroid"
         minSdk = 24
         targetSdk = 36
-        versionCode = 8
-        versionName = "0.2.0"
+        versionCode = 9
+        versionName = "0.2.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }
@@ -62,8 +62,8 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            // Local beta distribution: retain the existing test-signing identity.
-            signingConfig = signingConfigs.getByName("debug")
+            // Signed after packaging by scripts/sign-android-release.py. Android 9+
+            // rotates to the private release key; older devices keep upgrade compatibility.
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

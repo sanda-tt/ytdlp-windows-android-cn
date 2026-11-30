@@ -105,6 +105,14 @@ static class YtDlpFallbackLauncher {
         }
     }
 
+    static void EmitSuccessNotices(IEnumerable<string> diagnostics) {
+        // A watermarked-only rendition is still a successful download. Preserve
+        // this user-requested notice in yt-dlg's task status/log on success.
+        if (diagnostics.Any(line => line.Contains("YTD_WATERMARK_NOTICE:"))) {
+            Console.Error.WriteLine("WARNING: 仅找到带平台水印的视频源，已继续下载。");
+        }
+    }
+
     static List<string> NativeArguments(string[] args) {
         var result = new List<string>();
         for (int index = 0; index < args.Length; index++) {
@@ -129,14 +137,14 @@ static class YtDlpFallbackLauncher {
         bool usesAria2 = args.Any(arg => arg.IndexOf("aria2", StringComparison.OrdinalIgnoreCase) >= 0);
         var firstDiagnostics = new List<string>();
         int firstExit = Run(args, usesAria2, firstDiagnostics);
-        if (firstExit == 0) return 0;
+        if (firstExit == 0) { EmitSuccessNotices(firstDiagnostics); return 0; }
         if (!usesAria2) {
             EmitDiagnostics(firstDiagnostics);
             return firstExit;
         }
         var fallbackDiagnostics = new List<string>();
         int fallbackExit = Run(NativeArguments(args), false, fallbackDiagnostics);
-        if (fallbackExit == 0) return 0;
+        if (fallbackExit == 0) { EmitSuccessNotices(fallbackDiagnostics); return 0; }
         EmitDiagnostics(firstDiagnostics);
         EmitDiagnostics(fallbackDiagnostics);
         return fallbackExit;

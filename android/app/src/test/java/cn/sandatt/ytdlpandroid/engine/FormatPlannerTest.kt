@@ -7,6 +7,20 @@ import kotlin.test.assertTrue
 
 class FormatPlannerTest {
     @Test
+    fun watermarkNoticeKeepsDownloadPlansAndPersistsInQualityLabel() {
+        val parsed = FormatPlanner.create(
+            sourceUrl = "https://example.com/video", id = "video", title = "视频",
+            thumbnailUrl = null, durationSeconds = 1, uploader = null,
+            formats = listOf(SourceFormat("mp4", "mp4", null, null, 0, 0, 1, 0, null)),
+        )
+        val warned = parsed.withWatermarkNotice("仅找到带平台水印的视频源，已继续下载。")
+        assertEquals(parsed.options.map { it.selector }, warned.options.map { it.selector })
+        assertTrue(warned.options.first { it.id == "best" }.label.contains("带水印源"))
+        assertEquals(parsed.options.first { it.isAudio }, warned.options.first { it.isAudio })
+        assertEquals(parsed, parsed.withWatermarkNotice(null))
+    }
+
+    @Test
     fun createsBest1080p720pAndAudioPlansFromSeparateStreams() {
         val parsed = FormatPlanner.create(
             sourceUrl = "https://example.com/watch/1",

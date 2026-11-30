@@ -6,13 +6,13 @@
 
 | 平台 | 当前版本 | 安装包 | 大小 |
 | --- | --- | --- | --- |
-| Windows x64 | 1.1.0 | [下载便携 ZIP](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/v1.1.0/ytdlp-windows-cn-1.1.0.zip) | 约 114 MiB |
-| Android ARM64 | 0.2.0 测试版 | [下载 APK，近年手机优先选](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/android-v0.2.0/ytdlp-android-0.2.0-arm64-v8a.apk) | 79.3 MiB |
-| Android 32 位 ARM | 0.2.0 测试版 | [下载 APK，旧设备使用](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/android-v0.2.0/ytdlp-android-0.2.0-armeabi-v7a.apk) | 56.5 MiB |
+| Windows x64 | 1.1.1 | [下载便携 ZIP](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/v1.1.1/ytdlp-windows-cn-1.1.1.zip) | 约 114 MiB |
+| Android ARM64 | 0.2.1 | [下载 APK，近年手机优先选](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/android-v0.2.1/ytdlp-android-0.2.1-arm64-v8a.apk) | 79.3 MiB |
+| Android 32 位 ARM | 0.2.1 | [下载 APK，旧设备使用](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/android-v0.2.1/ytdlp-android-0.2.1-armeabi-v7a.apk) | 56.5 MiB |
 
-[Windows 更新说明](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/v1.1.0) · [Android 更新说明](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/android-v0.2.0) · [历史版本](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases)
+[Windows 更新说明](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/v1.1.1) · [Android 更新说明](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/android-v0.2.1) · [历史版本](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases)
 
-Android 最低要求 Android 7.0，APK 沿用本机测试签名，未使用商店正式签名。覆盖安装要求新旧包签名一致。
+Android 最低要求 Android 7.0。0.2.1 起使用独立发行密钥，Android 9 及以上通过签名轮换从旧测试版覆盖升级；Android 7/8 保留原签名兼容更新。正式 GitHub 发行不等于已上架应用商店。
 
 ## 使用
 
@@ -36,6 +36,22 @@ Android 最低要求 Android 7.0，APK 沿用本机测试签名，未使用商�
 
 查看：[完整网站/解析器清单](支持网站完整清单.txt) · [网址形式与限制](支持平台.md) · [yt-dlp 原生目录](https://github.com/yt-dlp/yt-dlp/blob/2026.11.23/supportedsites.md)
 
+## 水印说明
+
+软件优先使用播放源，不给视频额外加水印；但不能保证所有网站的源视频本身都没有水印。
+
+| 平台/来源 | 当前行为 |
+| --- | --- |
+| 抖音 | 使用分享页播放源，已知 `playwm` 播放端点转换为同视频的 `play` 端点；原生回退优先无水印播放源，只有带水印源时继续下载并提醒 |
+| TikTok | 优先避开原生解析器标记为 `watermarked` 的格式；只有这类格式时继续下载并提醒 |
+| 小红书 | 尝试原始视频源及页面播放源，保留分享访问参数 |
+| 快手 | 读取对应视频的页面播放源，不主动选择下载水印接口；尚未在线验证水印情况 |
+| B站、YouTube、其他网站与直链 | 保存网站实际提供的媒体流，不能保证流本身没有台标、作者署名或其他画面水印 |
+
+提醒位置：Android 在下载卡片和历史画质标签中显示“带水印源”；Windows 在任务状态/日志中显示警告，下载仍然完成。
+
+明确的水印标记可以用于选源和提醒，但无标记的源不等于已确认无水印。视频画面中已烧录的水印不会自动擦除；当前软件没有画面级水印检测/修复功能。因此，“所有平台一律无水印”不是本版本承诺。
+
 ## 视频格式
 
 | 范围 | 格式或行为 |
@@ -50,6 +66,9 @@ Android 最低要求 Android 7.0，APK 沿用本机测试签名，未使用商�
 
 ## 本次更新
 
+- Android 0.2.1 修复解析阶段取消不生效、后续队列被阻塞的问题；取消状态在解析与下载之间保持有效。
+- Android 发布流程改为独立发行签名和升级签名链，真机覆盖升级保留原有记录。
+
 - 两端升级到 yt-dlp **2026.11.23**，补充分享短链、移动页和快手公开分享页解析。
 - Windows 改用 QuickJS-NG，FFmpeg / FFprobe 共用 DLL，保留 aria2 加速和原生下载回退。
 - Android 开启 R8 与资源裁剪，默认按 ARM64 / 32 位 ARM 分包；不再默认生成大体积通用 APK。
@@ -57,7 +76,9 @@ Android 最低要求 Android 7.0，APK 沿用本机测试签名，未使用商�
 
 相较前一份本地包，Windows ZIP 从 147.6 MiB 降至约 114 MiB；Android ARM64 从 98.2 降至 79.3 MiB，32 位 ARM 从 75.3 降至 56.5 MiB。
 
-已通过两端构建、13 项解析器检查、4 项 Android 单元测试、APK 签名检查、Windows HLS/DASH 下载与合并检查，以及 YouTube 在线解析。**Android 尚未真机验证，快手仅完成页面数据样本验证，其余平台未逐站在线验收。**
+已通过两端构建、16 项解析器检查、5 项 Android 单元测试、APK 签名检查、Windows HLS/DASH 下载与合并检查，以及 Windows YouTube 在线解析。Android 已在 ARM64 真机（型号 24122RKC7C、Android 17、4 KB 内存页）验证覆盖升级、MP4 下载保存、HLS/DASH 合并、抖音公开视频下载、后台通知与下载、解析/下载阶段取消及后续队列继续。
+
+32 位 ARM 包完成构建和签名检查，未在对应设备实测；16 KB 内存页设备仍存在当前 FFmpeg 的兼容性限制。快手仅完成页面数据样本验证，其他平台未逐站在线验收。本次手机未启用 VPN，跳过 YouTube 在线验收。手机断开后新增的水印选源与提醒通过本地回归检查，未再次真机验证。
 
 ## 从源码构建
 
@@ -70,7 +91,7 @@ python scripts/prepare-windows-runtime.py
 ./scripts/build-portable.ps1 -Zip
 ```
 
-脚本校验固定版本运行依赖，输出到 `dist/ytdlp-windows-cn-1.1.0`，拒绝覆盖非空目录。依赖来源见 `scripts/windows-dependencies.json`。
+脚本校验固定版本运行依赖，输出到 `dist/ytdlp-windows-cn-1.1.1`，拒绝覆盖非空目录。依赖来源见 `scripts/windows-dependencies.json`。
 
 ### Android
 
@@ -80,9 +101,13 @@ python scripts/prepare-windows-runtime.py
 python scripts/prepare-android-curl-runtime.py
 cd android
 ./gradlew.bat :app:assembleRelease
+cd ..
+python scripts/sign-android-release.py --build-tools "<Android SDK>/build-tools/37.0.0"
 ```
 
-APK 位于 `android/app/build/outputs/apk/release/`。默认生成两个 ARM 包；额外需要模拟器和通用包时添加 `-PtargetAbis=arm64-v8a,armeabi-v7a,x86_64 -PuniversalApk=true`。本地 Release 启用裁剪并使用测试签名。
+Gradle 输出未签名 APK 至 `android/app/build/outputs/apk/release/`，签名脚本输出可安装包至 `dist/`。默认生成两个 ARM 包；需要其他架构时添加 `-PtargetAbis=arm64-v8a,armeabi-v7a,x86_64 -PuniversalApk=true`。
+
+首次在发行机器上运行签名脚本需添加 `--init`，它在用户目录 `.android/signing/ytdlp-android/` 创建发行密钥并从已有测试密钥生成升级签名链；后续构建复用，禁止重新生成。请单独备份整个签名目录，密钥和密码不得提交 Git。其他开发者自行生成的密钥不能覆盖官方发行包。
 
 ## 使用边界与许可证
 

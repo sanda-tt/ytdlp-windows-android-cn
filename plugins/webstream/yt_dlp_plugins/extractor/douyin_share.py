@@ -5,6 +5,7 @@ from urllib.parse import parse_qs, urlsplit, urlunsplit
 
 from yt_dlp.extractor.tiktok import DouyinIE
 from yt_dlp.utils import ExtractorError, int_or_none, url_or_none
+from ._playback import prefer_playback_formats
 
 __all__ = ['DouyinShareIE']
 
@@ -167,9 +168,13 @@ class DouyinShareIE(DouyinIE):
             return info
         self.to_screen('Share page has no public video; trying native Douyin extractor')
         try:
-            return super()._real_extract('https://www.douyin.com/video/' + video_id)
+            result = super()._real_extract('https://www.douyin.com/video/' + video_id)
         except ExtractorError as error:
             raise ExtractorError(
                 '抖音分享页未提供可下载的视频。视频可能已删除、需要登录，或本次访问被限制；'
                 '请确认可公开播放后重新分享并重试。', expected=True, cause=error,
             ) from error
+        result = prefer_playback_formats(result)
+        if result.get('watermark_notice'):
+            self.report_warning('YTD_WATERMARK_NOTICE: ' + result['watermark_notice'])
+        return result

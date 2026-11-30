@@ -106,7 +106,7 @@ class DownloadForegroundService : Service() {
             if (reusableInfoPath == null) {
                 repository.updateState(taskId, DownloadState.DOWNLOADING, "正在解析视频")
                 updateNotification(task, "正在解析视频", 0f)
-                val parsedVideo = engine.parse(task.sourceUrl)
+                val parsedVideo = engine.parse(task.sourceUrl, taskId)
                 val plan = FormatPlanner.bestVideoPlan(parsedVideo)
                 repository.updatePreparedTask(taskId, parsedVideo, plan)
                 task = task.copy(
@@ -195,6 +195,7 @@ class DownloadForegroundService : Service() {
             deletePrefetchDirectory(taskId)
             releaseWakeLock()
             activeTaskId = null
+            engine.finishTask(taskId)
             timeoutTaskId = null
         }
     }

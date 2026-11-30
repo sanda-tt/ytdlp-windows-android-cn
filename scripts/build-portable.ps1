@@ -1,7 +1,7 @@
 param(
     [string]$DependencyRoot = (Join-Path $PSScriptRoot '..\third_party'),
     [string]$EngineRoot = (Join-Path $PSScriptRoot '..\third_party\compact'),
-    [string]$OutputRoot = (Join-Path $PSScriptRoot '..\dist\ytdlp-windows-cn-1.1.0'),
+    [string]$OutputRoot = (Join-Path $PSScriptRoot '..\dist\ytdlp-windows-cn-1.1.1'),
     [switch]$Zip
 )
 
@@ -54,6 +54,15 @@ Copy-Item -Path (Join-Path $EngineRoot 'licenses\*') -Destination $licenses
 if ($Zip) {
     $archive = "$OutputRoot.zip"
     if (Test-Path -LiteralPath $archive) { throw '压缩包已存在，请指定新的输出目录。' }
-    Compress-Archive -LiteralPath $OutputRoot -DestinationPath $archive -CompressionLevel Optimal
+    @'
+import sys, zipfile
+from pathlib import Path
+root, archive = Path(sys.argv[1]), Path(sys.argv[2])
+with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as output:
+    for path in root.rglob('*'):
+        if path.is_file():
+            output.write(path, path.relative_to(root.parent))
+'@ | python - $OutputRoot $archive
+    if ($LASTEXITCODE -ne 0) { throw 'ZIP 压缩失败。' }
     Get-Item -LiteralPath $archive | Select-Object FullName, Length
 }

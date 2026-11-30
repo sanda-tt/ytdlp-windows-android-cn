@@ -108,6 +108,12 @@ class EngineException(message: String, cause: Throwable? = null) : Exception(mes
 
 class DownloadCanceledException : Exception()
 
+/** Keep the notice in the existing persisted quality label, including prefetched tasks. */
+fun ParsedVideo.withWatermarkNotice(notice: String?): ParsedVideo =
+    if (notice.isNullOrBlank()) this else copy(options = options.map { plan ->
+        if (plan.isAudio) plan else plan.copy(label = "${plan.label} · 带水印源", detail = notice)
+    })
+
 fun VideoInfo.toParsedVideo(sourceUrl: String): ParsedVideo {
     val rawFormats = formats.orEmpty().map(SourceFormat::from)
     return FormatPlanner.create(

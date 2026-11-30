@@ -187,6 +187,10 @@ private fun RunningTaskCard(task: DownloadTaskEntity, onCancel: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(12.dp))
+            if (task.selectedLabel.contains("带水印源")) {
+                Text("提示：仅找到带平台水印的源，继续下载。", style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(6.dp))
+            }
             LinearProgressIndicator(progress = { task.progress.coerceIn(0f, 100f) / 100f }, modifier = Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(50)), color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.5f))
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

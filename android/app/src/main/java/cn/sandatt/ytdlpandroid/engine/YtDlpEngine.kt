@@ -43,20 +43,37 @@ class YtDlpEngine(
         }
     }
 
-    suspend fun parse(sourceUrl: String): ParsedVideo = withContext(Dispatchers.IO) {
+    suspend fun parse(sourceUrl: String, taskId: String? = null): ParsedVideo = withContext(Dispatchers.IO) {
         prepare()
         try {
+            if (taskId != null && cancelledIds.contains(taskId)) throw DownloadCanceledException()
             val request = baseRequest(sourceUrl)
-            val info = YoutubeDL.getInstance().getInfo(request)
+            val downloader = YoutubeDL.getInstance()
+            // getInfo() does not register a process ID, so it cannot be interrupted
+            // when a queued task is canceled while a website is still responding.
+            val response = downloader.execute(
+                request.addOption("--dump-single-json"), taskId?.let(::downloadProcessId),
+            )
+            val metadata = downloader.objectMapper.readTree(response.out)
+            val info = downloader.objectMapper.treeToValue(
+                metadata, com.yausername.youtubedl_android.mapper.VideoInfo::class.java,
+            )
+            if (taskId != null && cancelledIds.contains(taskId)) throw DownloadCanceledException()
             val parsed = info.toParsedVideo(sourceUrl)
+                .withWatermarkNotice(metadata.path("watermark_notice").asText(null))
             if (parsed.options.isEmpty()) {
                 throw EngineException("未发现可下载的视频或音频格式。该页面可能需要登录、受 DRM 保护，或暂不支持。")
             }
             logger.info("视频解析完成：${parsed.title}")
             parsed
+        } catch (error: YoutubeDL.CanceledException) {
+            throw DownloadCanceledException()
+        } catch (error: DownloadCanceledException) {
+            throw error
         } catch (error: EngineException) {
             throw error
         } catch (error: Exception) {
+            if (taskId != null && cancelledIds.contains(taskId)) throw DownloadCanceledException()
             logger.warn("视频解析失败", error)
             throw EngineException(toUserMessage(error, "解析"), error)
         }
@@ -87,11 +104,14 @@ class YtDlpEngine(
                 },
                 prefetchProcessId(taskId),
             )
-            val info = YoutubeDL.getInstance().objectMapper.readValue(
-                response.out,
+            val mapper = YoutubeDL.getInstance().objectMapper
+            val metadata = mapper.readTree(response.out)
+            val info = mapper.treeToValue(
+                metadata,
                 com.yausername.youtubedl_android.mapper.VideoInfo::class.java,
             )
             val video = info.toParsedVideo(sourceUrl)
+                .withWatermarkNotice(metadata.path("watermark_notice").asText(null))
             if (video.options.isEmpty()) {
                 throw EngineException("未发现可下载的视频或音频格式。")
             }
@@ -120,7 +140,8 @@ class YtDlpEngine(
         onProgress: (DownloadProgress) -> Unit,
     ): StagedMedia = withContext(Dispatchers.IO) {
         prepare()
-        cancelledIds.remove(taskId)
+        // A cancel between parsing and transfer must not be cleared here.
+        if (cancelledIds.contains(taskId)) throw DownloadCanceledException()
         stagingDirectory.mkdirs()
         try {
             val prefetchedInfo = prefetchInfoPath?.let(::File)?.takeIf(File::isFile)
@@ -240,6 +261,7 @@ class YtDlpEngine(
         taskId: String,
         onProgress: (DownloadProgress) -> Unit,
     ) {
+        if (cancelledIds.contains(taskId)) throw DownloadCanceledException()
         var aria2ConnectionsReported = false
         YoutubeDL.getInstance().execute(request, downloadProcessId(taskId)) { progress, eta, line ->
             if (!aria2ConnectionsReported && aria2ConnectionPattern.containsMatchIn(line)) {
@@ -269,6 +291,10 @@ class YtDlpEngine(
         cancelledIds.add(taskId)
         YoutubeDL.getInstance().destroyProcessById(downloadProcessId(taskId))
         logger.info("用户请求取消下载")
+    }
+
+    fun finishTask(taskId: String) {
+        cancelledIds.remove(taskId)
     }
 
     fun cancelPrefetch(taskId: String) {
