@@ -2,26 +2,37 @@
 
 中文、本地运行的视频下载器。粘贴视频网址即可下载，支持常见分享短链、清晰度选择、下载队列和音视频合并，无需自建服务器。
 
+## 新版界面
+
+Windows **1.2.0** 和 Android **0.3.0** 已更新界面。
+
+![Windows 新版下载界面](docs/windows-interface.jpg)
+
+- 两端统一为浅灰白与青绿色界面，突出链接输入、下载状态和文件操作。
+- Windows 使用新的原生 WPF 界面，提供批量链接、画质选择、任务筛选、取消、重试与历史记录；快捷版首次使用时迁移旧版保存目录和画质偏好。
+- Android 重排下载工作区与任务列表，删除文件改为菜单操作并确认，已保存视频可直接打开，支持系统深色主题。
+- 修复 Android 启动恢复与新下载的竞态；Windows 仅在外部下载器故障时重试，解析和登录失败会直接反馈。
+
 ## 下载
 
 **Windows 电脑优先下载“快捷版”，双击就能打开。Android 手机优先下载“常用手机版（64 位）”。每台设备只需要选一个，不用全部下载。**
 
 | 版本 | 适合谁 / 怎么使用 | 下载 |
 | --- | --- | --- |
-| **Windows 快捷版（推荐）** | 大多数 Windows 电脑用户；一个 EXE，双击启动，无需手动解压 | [下载快捷版 EXE](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/download-bundle-2026.11.30/VideoDownloader-Windows-Quick.exe) |
-| Windows 压缩包版（备选） | 希望保留独立程序目录、启动时选择清晰度的用户；先完整解压，再运行“启动下载器.exe” | [下载压缩包 ZIP](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/download-bundle-2026.11.30/VideoDownloader-Windows-Portable.zip) |
-| **Android 常用手机版 · 64 位（推荐）** | 绝大多数近年的安卓手机；下载 APK 后安装 | [下载常用手机版 APK](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/download-bundle-2026.11.30/VideoDownloader-Android-64bit.apk) |
-| Android 老手机版 · 32 位（备选） | 仅支持 32 位 ARM 的旧安卓设备；不确定时先选上面的常用手机版 | [下载老手机版 APK](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/download-bundle-2026.11.30/VideoDownloader-Android-32bit.apk) |
+| **Windows 快捷版（推荐）** | 大多数 Windows 电脑用户；一个 EXE，双击启动，无需手动解压 | [下载快捷版 EXE](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/download-bundle-2026.12.10/VideoDownloader-Windows-Quick.exe) |
+| Windows 压缩包版（备选） | 希望保留独立程序目录的用户；先完整解压，再运行“启动下载器.exe” | [下载压缩包 ZIP](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/download-bundle-2026.12.10/VideoDownloader-Windows-Portable.zip) |
+| **Android 常用手机版 · 64 位（推荐）** | 绝大多数近年的安卓手机；下载 APK 后安装 | [下载常用手机版 APK](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/download-bundle-2026.12.10/VideoDownloader-Android-64bit.apk) |
+| Android 老手机版 · 32 位（备选） | 仅支持 32 位 ARM 的旧安卓设备；不确定时先选上面的常用手机版 | [下载老手机版 APK](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/download/download-bundle-2026.12.10/VideoDownloader-Android-32bit.apk) |
 
-[四个版本的下载合集](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/download-bundle-2026.11.30) · [历史版本](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases)
+[四个版本的下载合集](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases/tag/download-bundle-2026.12.10) · [历史版本](https://github.com/sanda-tt/ytdlp-windows-android-cn/releases)
 
-Windows 要求 64 位系统；Android 最低 Android 7.0。当前 Windows 版本为 1.1.1，Android 版本为 0.2.1。
+Windows 要求 64 位系统及 .NET Framework 4.8；Android 最低 Android 7.0。
 
 ## 使用
 
 **Windows 快捷版：** 只需下载一个 EXE，双击直接打开下载界面，默认最佳画质。首次启动自动释放运行组件，以后直接复用；不需要手动解压，也不在 EXE 旁散放说明文件。视频默认保存至用户 `Downloads/视频下载器/`，可在界面修改。组件及设置位于 `%LOCALAPPDATA%/SandaVideoDownloader/`，许可证保留在内部运行目录。
 
-**Windows 压缩包版（备选）：** 解压完整文件夹 → 运行 `启动下载器.exe` → 选择清晰度 → 粘贴链接 → 点击“增加”并开始下载。每行一个链接。视频保存在 `Downloads`，配置位于 `data`；保留 `tools`，移动后仍从启动器打开。
+**Windows 压缩包版（备选）：** 解压完整文件夹后运行 `启动下载器.exe`。在主界面粘贴链接、选择画质并开始下载。视频保存在 `Downloads`，配置位于 `data`；保留 `tools`，移动后仍从启动器打开。
 
 **Android：** 安装对应架构 APK → 粘贴链接或完整分享文案 → 点击“下载视频”。也可从其他 App 的系统分享菜单选择本应用。当前界面自动选择可用视频画质，视频保存到系统 `Download/视频下载器/`；通知栏显示进度，支持取消与队列下载。
 
@@ -53,7 +64,7 @@ Windows 要求 64 位系统；Android 最低 Android 7.0。当前 Windows 版本
 | 快手 | 读取对应视频的页面播放源，不主动选择下载水印接口；尚未在线验证水印情况 |
 | B站、YouTube、其他网站与直链 | 保存网站实际提供的媒体流，不能保证流本身没有台标、作者署名或其他画面水印 |
 
-提醒位置：Android 在下载卡片和历史画质标签中显示“带水印源”；Windows 在任务状态/日志中显示警告，下载仍然完成。
+提醒位置：Android 在下载进度和历史画质标签中显示“带水印源”；Windows 在任务状态/日志中显示警告，下载仍然完成。
 
 明确的水印标记可以用于选源和提醒，但无标记的源不等于已确认无水印。视频画面中已烧录的水印不会自动擦除；当前软件没有画面级水印检测/修复功能。因此，“所有平台一律无水印”不是本版本承诺。
 
@@ -81,7 +92,7 @@ Windows 要求 64 位系统；Android 最低 Android 7.0。当前 Windows 版本
 
 相较前一份本地包，Windows ZIP 从 147.6 MiB 降至约 114 MiB；Android ARM64 从 98.2 降至 79.3 MiB，32 位 ARM 从 75.3 降至 56.5 MiB。
 
-已通过两端构建、16 项解析器检查、5 项 Android 单元测试、APK 签名检查、Windows HLS/DASH 下载与合并检查，以及 Windows YouTube 在线解析。Android 已在 ARM64 真机（型号 24122RKC7C、Android 17、4 KB 内存页）验证覆盖升级、MP4 下载保存、HLS/DASH 合并、抖音公开视频下载、后台通知与下载、解析/下载阶段取消及后续队列继续。
+上一版（Windows 1.1.1 / Android 0.2.1）通过了两端构建、16 项解析器检查、5 项 Android 单元测试、APK 签名检查、Windows HLS/DASH 下载与合并检查，以及 Windows YouTube 在线解析。Android 当时在 ARM64 真机（型号 24122RKC7C、Android 17、4 KB 内存页）验证覆盖升级、MP4 下载保存、HLS/DASH 合并、抖音公开视频下载、后台通知与下载、解析/下载阶段取消及后续队列继续。这些结果不代表新版 UI 已完成真机验收。
 
 32 位 ARM 包完成构建和签名检查，未在对应设备实测；16 KB 内存页设备仍存在当前 FFmpeg 的兼容性限制。快手仅完成页面数据样本验证，其他平台未逐站在线验收。本次手机未启用 VPN，跳过 YouTube 在线验收。手机断开后新增的水印选源与提醒通过本地回归检查，未再次真机验证。
 
@@ -89,19 +100,19 @@ Windows 要求 64 位系统；Android 最低 Android 7.0。当前 Windows 版本
 
 ### Windows
 
-需要 Windows .NET Framework C# 编译器与 PowerShell 7。将 `yt-dlg.exe` 和 `tools/aria2/aria2c.exe` 放入 `third_party`，然后执行：
+需要 Windows .NET Framework 4.8 C# 编译器与 PowerShell 7。将 `tools/aria2/aria2c.exe` 放入 `third_party`，然后执行：
 
 ```powershell
 python scripts/prepare-windows-runtime.py
 ./scripts/build-portable.ps1 -Zip
 ```
 
-脚本校验固定版本运行依赖，输出到 `dist/ytdlp-windows-cn-1.1.1`，拒绝覆盖非空目录。依赖来源见 `scripts/windows-dependencies.json`。
+脚本校验固定版本运行依赖，输出到 `dist/ytdlp-windows-cn-1.2.0`，拒绝覆盖非空目录。依赖来源见 `scripts/windows-dependencies.json`。
 
 从已生成的 Windows 完整版构建单文件快捷版：
 
 ```powershell
-./scripts/build-quick.ps1 -PortableRoot ./dist/ytdlp-windows-cn-1.1.1
+./scripts/build-quick.ps1 -PortableRoot ./dist/ytdlp-windows-cn-1.2.0
 ```
 
 ### Android

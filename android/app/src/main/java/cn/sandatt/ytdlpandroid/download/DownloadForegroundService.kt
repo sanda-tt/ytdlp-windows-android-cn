@@ -62,6 +62,9 @@ class DownloadForegroundService : Service() {
 
     private suspend fun runQueue(startId: Int) {
         try {
+            // Startup recovery must finish before this process claims any new task;
+            // otherwise recovery can mistake a fresh download for an interrupted one.
+            app.awaitTaskRecovery()
             while (true) {
                 val task = repository.getNextPending() ?: break
                 if (task.state == DownloadState.PREFETCHING.name) {

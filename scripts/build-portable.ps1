@@ -1,7 +1,7 @@
 param(
     [string]$DependencyRoot = (Join-Path $PSScriptRoot '..\third_party'),
     [string]$EngineRoot = (Join-Path $PSScriptRoot '..\third_party\compact'),
-    [string]$OutputRoot = (Join-Path $PSScriptRoot '..\dist\ytdlp-windows-cn-1.1.1'),
+    [string]$OutputRoot = (Join-Path $PSScriptRoot '..\dist\ytdlp-windows-cn-1.2.0'),
     [switch]$Zip
 )
 
@@ -10,7 +10,7 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (-not (Test-Path -LiteralPath $compiler)) { throw '需要 Windows .NET Framework C# 编译器。' }
 foreach ($source in @(
-    (Join-Path $DependencyRoot 'yt-dlg.exe'), (Join-Path $DependencyRoot 'tools\aria2\aria2c.exe'),
+    (Join-Path $DependencyRoot 'tools\aria2\aria2c.exe'),
     (Join-Path $EngineRoot 'yt-dlp-core.exe'), (Join-Path $EngineRoot 'qjs.exe'),
     (Join-Path $EngineRoot 'ffmpeg\ffmpeg.exe'), (Join-Path $EngineRoot 'ffmpeg\ffprobe.exe')
 )) {
@@ -22,8 +22,7 @@ if ((Test-Path -LiteralPath $OutputRoot) -and (Get-ChildItem -LiteralPath $Outpu
 }
 $OutputRoot = [System.IO.Path]::GetFullPath($OutputRoot)
 $tools = Join-Path $OutputRoot 'tools'
-New-Item -ItemType Directory -Path $OutputRoot, $tools, (Join-Path $tools 'aria2'), (Join-Path $tools 'yt-dlp-plugins'), (Join-Path $OutputRoot 'data\yt-dlg'), (Join-Path $OutputRoot 'Downloads') -Force | Out-Null
-Copy-Item -LiteralPath (Join-Path $DependencyRoot 'yt-dlg.exe') -Destination $OutputRoot
+New-Item -ItemType Directory -Path $OutputRoot, $tools, (Join-Path $tools 'aria2'), (Join-Path $tools 'yt-dlp-plugins'), (Join-Path $OutputRoot 'data'), (Join-Path $OutputRoot 'Downloads') -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $DependencyRoot 'tools\aria2\aria2c.exe') -Destination (Join-Path $tools 'aria2')
 Copy-Item -LiteralPath (Join-Path $EngineRoot 'yt-dlp-core.exe'), (Join-Path $EngineRoot 'qjs.exe') -Destination $tools
 Get-ChildItem -LiteralPath (Join-Path $EngineRoot 'ffmpeg') -File | Where-Object { $_.Extension -eq '.dll' -or $_.Name -in @('ffmpeg.exe','ffprobe.exe') } | Copy-Item -Destination $tools
@@ -34,22 +33,13 @@ Get-ChildItem -LiteralPath $pluginRoot -Recurse -File -Filter '*.py' | ForEach-O
     New-Item -ItemType Directory -Path (Split-Path $target -Parent) -Force | Out-Null
     Copy-Item -LiteralPath $_.FullName -Destination $target
 }
-& $compiler /nologo /optimize+ /target:winexe ("/out:" + (Join-Path $OutputRoot '启动下载器.exe')) /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll (Join-Path $projectRoot 'src\QualityLauncher.cs')
+$framework = Split-Path $compiler -Parent
+$wpfReferences = @('WindowsBase.dll', 'PresentationCore.dll', 'PresentationFramework.dll') | ForEach-Object { '/r:' + (Join-Path $framework "WPF\$_") }
+& $compiler /nologo /optimize+ /target:winexe /platform:x64 /main:DesktopEntry ("/out:" + (Join-Path $OutputRoot '启动下载器.exe')) ("/resource:" + (Join-Path $projectRoot 'src\DesktopApp.xaml') + ',DesktopApp.xaml') /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll /r:System.Xaml.dll $wpfReferences (Join-Path $projectRoot 'src\DesktopApp.cs')
 if ($LASTEXITCODE -ne 0) { throw '启动器编译失败。' }
 & $compiler /nologo /optimize+ /target:exe ("/out:" + (Join-Path $tools 'yt-dlp.exe')) (Join-Path $projectRoot 'src\YtDlpFallbackLauncher.cs')
 if ($LASTEXITCODE -ne 0) { throw '下载器包装程序编译失败。' }
-$settings = [ordered]@{
-    save_path = (Join-Path $OutputRoot 'Downloads'); save_path_dirs = @((Join-Path $OutputRoot 'Downloads'))
-    locale_name = 'zh_CN'; youtubedl_path = $tools; cli_backend = 'yt-dlp.exe'
-    output_template = '%(uploader)s\%(title)s.%(ext)s'; selected_format = '0'; video_format = '0'
-    workers_number = 1; ignore_errors = $false; retries = 5; native_hls = $true; ignore_config = $true
-}
-$defaults = Get-Content -LiteralPath (Join-Path $projectRoot 'src\yt-dlg-defaults.json') -Raw | ConvertFrom-Json -AsHashtable
-foreach ($key in $defaults.Keys) { if (-not $settings.Contains($key)) { $settings[$key] = $defaults[$key] } }
-$settings | ConvertTo-Json -Depth 5 -Compress | Set-Content -LiteralPath (Join-Path $OutputRoot 'data\yt-dlg\settings.json') -Encoding utf8NoBOM
-$launcher = Start-Process -FilePath (Join-Path $OutputRoot '启动下载器.exe') -ArgumentList '--apply','res' -PassThru -Wait -WindowStyle Hidden
-if ($launcher.ExitCode -ne 0) { throw '默认配置生成失败。' }
-Copy-Item -LiteralPath (Join-Path $projectRoot 'LICENSE'), (Join-Path $projectRoot 'THIRD_PARTY_NOTICES.md'), (Join-Path $projectRoot '支持平台.md'), (Join-Path $projectRoot '支持网站完整清单.txt') -Destination $OutputRoot
+Copy-Item -LiteralPath (Join-Path $projectRoot 'LICENSE'), (Join-Path $projectRoot 'THIRD_PARTY_NOTICES.md') -Destination $OutputRoot
 $licenses = Join-Path $OutputRoot 'licenses'
 New-Item -ItemType Directory -Path $licenses -Force | Out-Null
 Copy-Item -Path (Join-Path $EngineRoot 'licenses\*') -Destination $licenses

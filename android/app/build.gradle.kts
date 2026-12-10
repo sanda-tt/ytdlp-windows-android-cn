@@ -15,8 +15,8 @@ android {
         applicationId = "cn.sandatt.ytdlpandroid"
         minSdk = 24
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.2.1"
+        versionCode = 10
+        versionName = "0.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }

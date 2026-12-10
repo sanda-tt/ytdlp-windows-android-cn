@@ -1,0 +1,175 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="视频下载器" Width="1120" Height="790" MinWidth="900" MinHeight="680"
+        WindowStartupLocation="CenterScreen" Background="#F4F7F7" Foreground="#17312F"
+        FontFamily="Microsoft YaHei UI" FontSize="13" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <BooleanToVisibilityConverter x:Key="BoolVisibility"/>
+    <SolidColorBrush x:Key="Accent" Color="#087F72"/>
+    <SolidColorBrush x:Key="Muted" Color="#687A78"/>
+    <SolidColorBrush x:Key="Line" Color="#DFE7E6"/>
+    <Style TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="14,9"/>
+      <Setter Property="MinHeight" Value="38"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#17312F"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Opacity" Value="0.75"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Opacity" Value="0.55"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="#087F72"/><Setter TargetName="Chrome" Property="BorderThickness" Value="2"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Nav" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Margin" Value="0,3"/>
+      <Setter Property="Padding" Value="14,12"/>
+      <Setter Property="MinHeight" Value="46"/>
+    </Style>
+    <Style x:Key="Action" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Padding" Value="11,6"/><Setter Property="MinHeight" Value="32"/>
+      <Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="#087F72"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Foreground" Value="#17312F"/><Setter Property="CaretBrush" Value="#087F72"/>
+      <Setter Property="SelectionBrush" Value="#B4DDD7"/><Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="0"/>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="MinHeight" Value="36"/><Setter Property="Padding" Value="10,6"/>
+      <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#DFE7E6"/>
+      <Setter Property="Foreground" Value="#17312F"/>
+      <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="ComboBox">
+          <Grid>
+            <Border x:Name="FieldChrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7"/>
+            <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+              <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="30"/></Grid.ColumnDefinitions><Path Grid.Column="1" Data="M 0 0 L 4 4 L 8 0" Stroke="#687A78" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid></Border></ControlTemplate></ToggleButton.Template>
+            </ToggleButton>
+            <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" IsHitTestVisible="False" VerticalAlignment="Center" Margin="11,0,29,0"/>
+            <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="None">
+              <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="300" Background="White" BorderBrush="#DFE7E6" BorderThickness="1" CornerRadius="7" Padding="4" Margin="0,4,0,0">
+                <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+              </Border>
+            </Popup>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="FieldChrome" Property="BorderBrush" Value="#9DB9B2"/></Trigger>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="FieldChrome" Property="BorderBrush" Value="#087F72"/><Setter TargetName="FieldChrome" Property="BorderThickness" Value="2"/></Trigger>
+            <Trigger Property="IsDropDownOpen" Value="True"><Setter TargetName="FieldChrome" Property="BorderBrush" Value="#087F72"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Padding" Value="10,8"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+        <Border x:Name="ItemChrome" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemChrome" Property="Background" Value="#EDF5F2"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="#087F72"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Padding" Value="0"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <DataTemplate x:Key="TaskRow">
+      <Border BorderBrush="#E9EFEE" BorderThickness="0,0,0,1" Padding="20,17">
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="44"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Border Width="32" Height="38" CornerRadius="7" Background="{Binding StateBackground}" VerticalAlignment="Top">
+            <TextBlock Text="{Binding StateGlyph}" FontFamily="Segoe MDL2 Assets" Foreground="{Binding StateBrush}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <StackPanel Grid.Column="1">
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" ToolTip="{Binding Title}"/>
+              <TextBlock Grid.Column="1" Text="{Binding StateLabel}" Foreground="{Binding StateBrush}" FontSize="12" VerticalAlignment="Center"/>
+            </Grid>
+            <TextBlock Text="{Binding SourceLabel}" Foreground="#687A78" FontSize="11" Margin="0,5,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Url}"/>
+            <ProgressBar Height="4" Minimum="0" Maximum="100" Value="{Binding Progress}" IsIndeterminate="{Binding IsResolving}" Foreground="#087F72" Background="#E7EFED" BorderThickness="0" Margin="0,13,0,4">
+              <ProgressBar.Style><Style TargetType="ProgressBar"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding IsActive}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></ProgressBar.Style>
+            </ProgressBar>
+            <Grid Margin="0,5,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <TextBlock Text="{Binding Detail}" Foreground="#687A78" FontSize="11" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip="{Binding Detail}"/>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="8,0,-8,0">
+                <Button Content="取消" Tag="cancel" Style="{StaticResource Action}" Visibility="{Binding CanCancel, Converter={StaticResource BoolVisibility}}"/>
+                <Button Content="重试" Tag="retry" Style="{StaticResource Action}" Visibility="{Binding CanRetry, Converter={StaticResource BoolVisibility}}"/>
+                <Button Content="打开视频" Tag="open" Style="{StaticResource Action}" Visibility="{Binding CanOpen, Converter={StaticResource BoolVisibility}}"/>
+                <Button Content="位置" Tag="folder" Style="{StaticResource Action}" Visibility="{Binding CanOpen, Converter={StaticResource BoolVisibility}}" ToolTip="在文件夹中显示"/>
+                <Button Content="日志" Tag="log" Style="{StaticResource Action}"/>
+              </StackPanel>
+            </Grid>
+            <TextBlock Text="提示：仅找到带平台水印的视频源，已继续下载。" Foreground="#93602D" FontSize="11" Margin="0,7,0,0" TextWrapping="Wrap">
+              <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding HasWatermark}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+            </TextBlock>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </Window.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="186"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Background="#EDF3F1" BorderBrush="#DFE7E6" BorderThickness="0,0,1,0">
+      <Grid Margin="18,28,18,22">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="9,0,0,37">
+            <Border Background="#087F72" Width="34" Height="34" CornerRadius="9"><Path Data="M 16 8 L 16 22 M 10 16 L 16 22 L 22 16 M 8 25 L 24 25" Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Border>
+            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Text="视频下载器" FontWeight="Bold" FontSize="15"/><TextBlock Text="本地视频下载" FontSize="10" Foreground="#687A78" Margin="0,2,0,0"/></StackPanel>
+          </StackPanel>
+          <Button x:Name="NavAll" Style="{StaticResource Nav}" Tag="all"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center"/><TextBlock Grid.Column="1" Text="全部下载"/><TextBlock Grid.Column="2" x:Name="CountAll" FontFamily="Segoe UI" FontSize="12"/></Grid></Button>
+          <Button x:Name="NavActive" Style="{StaticResource Nav}" Tag="active"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="&#xE895;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center"/><TextBlock Grid.Column="1" Text="进行中"/><TextBlock Grid.Column="2" x:Name="CountActive" FontFamily="Segoe UI" FontSize="12"/></Grid></Button>
+          <Button x:Name="NavCompleted" Style="{StaticResource Nav}" Tag="completed"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="&#xE930;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center"/><TextBlock Grid.Column="1" Text="已完成"/><TextBlock Grid.Column="2" x:Name="CountCompleted" FontFamily="Segoe UI" FontSize="12"/></Grid></Button>
+          <Button x:Name="NavFailed" Style="{StaticResource Nav}" Tag="failed"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="&#xE783;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center"/><TextBlock Grid.Column="1" Text="未完成"/><TextBlock Grid.Column="2" x:Name="CountFailed" FontFamily="Segoe UI" FontSize="12"/></Grid></Button>
+        </StackPanel>
+        <StackPanel Grid.Row="2"><Button x:Name="OpenFolder" HorizontalContentAlignment="Left" Padding="12,10"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xED25;" FontFamily="Segoe MDL2 Assets" Margin="0,0,10,0" VerticalAlignment="Center"/><TextBlock Text="打开下载文件夹" FontSize="11"/></StackPanel></Button><TextBlock Text="文件保存在你的电脑上" FontSize="10" Foreground="#687A78" Margin="12,10,0,0"/></StackPanel>
+      </Grid>
+    </Border>
+    <Grid Grid.Column="1" Margin="32,28,32,18">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <StackPanel Margin="0,0,0,24"><TextBlock Text="新建下载" FontSize="28" FontWeight="Bold"/><TextBlock Text="粘贴视频链接或分享文案，自动匹配可用画质。" Foreground="#687A78" Margin="0,8,0,0" FontSize="12"/></StackPanel>
+      <Border Grid.Row="1" Background="White" CornerRadius="12" BorderBrush="#DFE7E6" BorderThickness="1" Padding="20,17,20,18">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="94"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <Grid Margin="0,0,0,10"><TextBlock Text="视频链接" FontWeight="SemiBold" VerticalAlignment="Center"/><Button x:Name="PasteButton" Content="粘贴链接" HorizontalAlignment="Right" Style="{StaticResource Action}" Padding="8,4" MinHeight="28" ToolTip="读取剪贴板中的分享链接"/></Grid>
+          <Border x:Name="InputBorder" Grid.Row="1" Background="#F4F7F7" CornerRadius="7" BorderBrush="#E6ECEB" BorderThickness="1" Padding="12,10">
+            <Grid><TextBox x:Name="LinkInput" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="13" AutomationProperties.Name="视频链接或分享文案"/><TextBlock x:Name="InputHint" Text="粘贴到这里，多个链接可分行输入" Foreground="#82938F" IsHitTestVisible="False"/></Grid>
+          </Border>
+          <Grid Grid.Row="2" Margin="0,16,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Text="画质" Foreground="#687A78" VerticalAlignment="Center" Margin="0,0,12,0"/>
+            <ComboBox Grid.Column="1" x:Name="QualityChoice" AutomationProperties.Name="画质上限" ToolTip="按网站实际可用画质选择，不会提升源视频清晰度"/>
+            <Button Grid.Column="3" x:Name="StartButton" Background="#087F72" Foreground="White" Padding="24,11" FontWeight="SemiBold"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" Margin="0,0,9,0" VerticalAlignment="Center"/><TextBlock Text="开始下载"/></StackPanel></Button>
+          </Grid>
+          <Grid Grid.Row="3" Margin="0,13,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="保存至" Foreground="#687A78" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0"/><TextBlock Grid.Column="1" x:Name="SavePath" FontSize="11" Foreground="#687A78" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/><Button Grid.Column="2" x:Name="ChooseFolder" Content="更改" Style="{StaticResource Action}" Padding="8,3" MinHeight="24" Margin="12,0,-8,0"/></Grid>
+        </Grid>
+      </Border>
+      <Grid Grid.Row="2" Margin="0,25,0,13"><TextBlock x:Name="QueueHeading" Text="全部下载" FontSize="17" FontWeight="SemiBold"/><TextBlock x:Name="QueueSummary" Foreground="#687A78" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+      <Border Grid.Row="3" Background="White" BorderBrush="#DFE7E6" BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+        <Grid><ListBox x:Name="TaskList" ItemTemplate="{StaticResource TaskRow}" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" VirtualizingPanel.IsVirtualizing="True"/>
+          <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
+            <Border Width="52" Height="52" CornerRadius="15" Background="#EDF5F2" HorizontalAlignment="Center" Margin="0,0,0,13"><Path Data="M 25 11 L 25 30 M 18 23 L 25 30 L 32 23 M 14 31 L 14 38 L 36 38 L 36 31" Stroke="#087F72" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Border>
+            <TextBlock x:Name="EmptyTitle" Text="从一个链接开始" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center"/><TextBlock x:Name="EmptyDetail" Text="下载进度与已保存的视频会显示在这里" FontSize="11" Foreground="#687A78" Margin="0,7,0,0" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <TextBlock Grid.Row="4" x:Name="Notice" Text="支持抖音、B站、小红书、快手等分享链接" Foreground="#687A78" FontSize="11" Margin="0,12,0,0" TextWrapping="Wrap"/>
+    </Grid>
+  </Grid>
+</Window>

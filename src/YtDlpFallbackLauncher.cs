@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 
@@ -72,6 +73,8 @@ static class YtDlpFallbackLauncher {
             CreateNoWindow = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8,
         }};
             process.OutputDataReceived += delegate(object sender, DataReceivedEventArgs e) {
                 if (e.Data == null) stdoutDone.Set(); else RelayStdout(e.Data, translateAria);
@@ -130,6 +133,7 @@ static class YtDlpFallbackLauncher {
     }
 
     static int Main(string[] args) {
+        Console.OutputEncoding = new UTF8Encoding(false);
         if (!File.Exists(Core)) {
             Console.Error.WriteLine("yt-dlp-core.exe is missing. Restore it beside this launcher.");
             return 127;
@@ -138,7 +142,12 @@ static class YtDlpFallbackLauncher {
         var firstDiagnostics = new List<string>();
         int firstExit = Run(args, usesAria2, firstDiagnostics);
         if (firstExit == 0) { EmitSuccessNotices(firstDiagnostics); return 0; }
-        if (!usesAria2) {
+        // Parsing, authentication and unavailable-format errors are independent of
+        // the media downloader. Retrying those only doubles the user's wait.
+        bool aria2Failed = firstDiagnostics.Any(line =>
+            line.IndexOf("aria2", StringComparison.OrdinalIgnoreCase) >= 0 ||
+            line.IndexOf("external downloader", StringComparison.OrdinalIgnoreCase) >= 0);
+        if (!usesAria2 || !aria2Failed) {
             EmitDiagnostics(firstDiagnostics);
             return firstExit;
         }

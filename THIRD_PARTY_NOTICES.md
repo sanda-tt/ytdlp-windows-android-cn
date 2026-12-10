@@ -5,7 +5,7 @@
 | 组件 | 用途 | 许可证 / 来源 |
 | --- | --- | --- |
 | yt-dlp | 媒体解析与下载 | Unlicense — https://github.com/yt-dlp/yt-dlp |
-| yt-dlg | 中文图形界面 | Unlicense — https://github.com/oleksis/youtube-dl-gui |
+| yt-dlg | 1.1.x 及更早版本的中文图形界面；1.2.0 起不再打包 | Unlicense — https://github.com/oleksis/youtube-dl-gui |
 | FFmpeg | 合并、转码与探测 | GPL-3.0-or-later — https://ffmpeg.org/legal.html |
 | aria2 | HTTP 多连接下载 | GPL-2.0-or-later — https://github.com/aria2/aria2 |
 | QuickJS-NG 0.18.0 | Windows JavaScript 运行时 | MIT — https://github.com/quickjs-ng/quickjs |

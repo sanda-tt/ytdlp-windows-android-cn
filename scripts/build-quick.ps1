@@ -11,7 +11,7 @@ from pathlib import Path
 import sys, zipfile
 root, target = Path(sys.argv[1]), Path(sys.argv[2])
 with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-    for name in ('yt-dlg.exe', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'licenses', 'tools'):
+    for name in ('LICENSE', 'THIRD_PARTY_NOTICES.md', 'licenses', 'tools'):
         path = root / name
         if not path.exists(): raise FileNotFoundError(path)
         for item in path.rglob('*') if path.is_dir() else [path]:
@@ -20,6 +20,8 @@ with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
 '@ | python - $PortableRoot $archive
 if ($LASTEXITCODE -ne 0) { throw '运行组件打包失败。' }
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-& $compiler /nologo /optimize+ /target:winexe /platform:x64 ("/out:" + $OutputFile) ("/resource:" + $archive + ',payload.zip') ("/resource:" + (Join-Path $projectRoot 'src\yt-dlg-defaults.json') + ',defaults.json') /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll /r:System.IO.Compression.dll (Join-Path $projectRoot 'src\QuickPortable.cs')
+$framework = Split-Path $compiler -Parent
+$wpfReferences = @('WindowsBase.dll', 'PresentationCore.dll', 'PresentationFramework.dll') | ForEach-Object { '/r:' + (Join-Path $framework "WPF\$_") }
+& $compiler /nologo /optimize+ /target:winexe /platform:x64 /main:QuickPortable ("/out:" + $OutputFile) ("/resource:" + $archive + ',payload.zip') ("/resource:" + (Join-Path $projectRoot 'src\DesktopApp.xaml') + ',DesktopApp.xaml') /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll /r:System.IO.Compression.dll /r:System.Xaml.dll $wpfReferences (Join-Path $projectRoot 'src\QuickPortable.cs') (Join-Path $projectRoot 'src\DesktopApp.cs')
 if ($LASTEXITCODE -ne 0) { throw '快捷版编译失败。' }
 Get-Item -LiteralPath $OutputFile | Select-Object FullName, Length
